@@ -1,0 +1,223 @@
+WO-058 — GenerateDocumentUseCase (Etapa 4: invocación del AI Gateway)
+
+Objetivo
+
+Implementar exclusivamente la cuarta etapa de GenerateDocumentUseCase.
+
+Esta Work Order únicamente permitirá invocar AIGatewayService utilizando el prompt construido por PromptBuilderService.
+
+NO implementar ninguna otra etapa del pipeline.
+
+NO validar respuestas.
+
+NO formatear contenido.
+
+NO renderizar HTML.
+
+NO generar PDF.
+
+NO persistir cambios.
+
+NO modificar estado del documento.
+
+NO registrar GenerationLog.
+
+--------------------------------------------------
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+--------------------------------------------------
+
+Implementación
+
+Mantener íntegramente toda la lógica implementada en WO-055, WO-056 y WO-057.
+
+El flujo debe quedar así:
+
+1.
+
+Recuperar el Documento.
+
+2.
+
+Construir el Contexto mediante ContextBuilderService.
+
+3.
+
+Construir el Prompt mediante PromptBuilderService.
+
+4.
+
+Invocar exactamente:
+
+const generatedContent =
+    this.aiGatewayService.generate(prompt);
+
+Si la firma real de AIGatewayService.generate() difiere del ejemplo anterior, ADAPTAR LA LLAMADA AL TIPO REAL EXISTENTE, sin modificar AIGatewayService y sin utilizar casts.
+
+5.
+
+Neutralizar inmediatamente el resultado:
+
+void generatedContent;
+
+6.
+
+No utilizar el contenido generado.
+
+7.
+
+No invocar ningún otro servicio.
+
+8.
+
+Retornar exactamente:
+
+Result.ok({
+    document,
+})
+
+--------------------------------------------------
+
+Las siguientes dependencias deben permanecer completamente sin uso:
+
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+Eliminar únicamente el void correspondiente a AIGatewayService si ahora deja de ser necesario.
+
+Mantener los demás void intactos.
+
+--------------------------------------------------
+
+No modificar:
+
+GenerateDocumentRequest
+
+GenerateDocumentResponse
+
+Constructor
+
+Firma de execute()
+
+ContextBuilderService
+
+PromptBuilderService
+
+AIGatewayService
+
+--------------------------------------------------
+
+Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Ejecutar:
+
+npx eslint src/application/document
+
+Ejecutar:
+
+npx prettier --check src/application/document
+
+--------------------------------------------------
+
+Smoke test
+
+Crear un archivo temporal.
+
+Utilizar:
+
+- DocumentRepository en memoria.
+- ContextBuilderService real.
+- PromptBuilderService real.
+- AIGatewayService real.
+- El resto de servicios como stubs existentes.
+
+Verificar exactamente:
+
+Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+ContextBuilderService.build no es invocado.
+
+↓
+
+PromptBuilderService.build no es invocado.
+
+↓
+
+AIGatewayService.generate no es invocado.
+
+--------------------------------------------------
+
+Escenario 2
+
+Documento existente
+
+↓
+
+ContextBuilderService.build es invocado exactamente una vez.
+
+↓
+
+PromptBuilderService.build es invocado exactamente una vez.
+
+↓
+
+AIGatewayService.generate es invocado exactamente una vez.
+
+↓
+
+Result.ok({
+    document
+})
+
+No invocar ningún otro servicio.
+
+Eliminar inmediatamente el archivo temporal.
+
+--------------------------------------------------
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se agregó la invocación de AIGatewayService;
+- el contenido generado no se utiliza todavía;
+- no existe validación de respuesta;
+- no existe formateo;
+- no existe renderizado;
+- no existe PDF;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Esperar mi aprobación antes de continuar con el siguiente Work Order.

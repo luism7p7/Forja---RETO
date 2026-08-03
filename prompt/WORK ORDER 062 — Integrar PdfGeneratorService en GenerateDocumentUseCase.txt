@@ -1,0 +1,245 @@
+# WORK ORDER 062 — Integrar PdfGeneratorService en GenerateDocumentUseCase (Etapa 8 del pipeline)
+
+## Objetivo
+
+Implementar exclusivamente la octava etapa del pipeline de generación de documentos.
+
+Esta Work Order únicamente permitirá invocar PdfGeneratorService utilizando el HTML generado por HtmlRendererService.
+
+NO implementar ninguna otra funcionalidad.
+
+NO persistir cambios.
+
+NO modificar estado del documento.
+
+NO registrar GenerationLog.
+
+NO almacenar el PDF.
+
+---
+
+## Alcance permitido
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+---
+
+## Implementación
+
+Mantener íntegramente toda la lógica implementada en:
+
+- WO-055
+- WO-056
+- WO-057
+- WO-058
+- WO-059
+- WO-060
+- WO-061
+
+El flujo deberá quedar exactamente así:
+
+1.
+
+Recuperar el Documento.
+
+2.
+
+Construir el Contexto.
+
+3.
+
+Construir el Prompt.
+
+4.
+
+Generar contenido mediante AIGatewayService.
+
+5.
+
+Validar la respuesta mediante ResponseValidatorService.
+
+6.
+
+Formatear el contenido mediante OutputFormatterService.
+
+7.
+
+Renderizar HTML mediante HtmlRendererService.
+
+8.
+
+Invocar exactamente:
+
+const generatedPdf =
+    this.pdfGeneratorService.generate(
+        renderedHtml.html,
+    );
+
+Si la firma real de PdfGeneratorService.generate() difiere del ejemplo anterior, ADAPTAR LA LLAMADA AL TIPO REAL EXISTENTE, sin modificar PdfGeneratorService y sin utilizar casts.
+
+9.
+
+Neutralizar inmediatamente el resultado:
+
+void generatedPdf;
+
+10.
+
+No utilizar el resultado.
+
+11.
+
+Retornar exactamente:
+
+return Result.ok({
+    document,
+});
+
+---
+
+## Dependencias
+
+Eliminar únicamente:
+
+void this.pdfGeneratorService;
+
+No eliminar ningún otro código.
+
+---
+
+## No modificar
+
+- GenerateDocumentRequest
+- GenerateDocumentResponse
+- Constructor
+- Firma de execute()
+
+- ContextBuilderService
+- PromptBuilderService
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+---
+
+## Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/application/document
+
+Luego:
+
+npx prettier --check src/application/document
+
+---
+
+## Smoke Test
+
+Crear un archivo temporal.
+
+Utilizar:
+
+- DocumentRepository en memoria.
+- ContextBuilderService real.
+- PromptBuilderService real.
+- AIGatewayService real.
+- ResponseValidatorService real.
+- OutputFormatterService real.
+- HtmlRendererService real.
+- PdfGeneratorService real.
+
+Verificar exactamente:
+
+### Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+Ninguno de los servicios del pipeline es invocado.
+
+---
+
+### Escenario 2
+
+Documento existente
+
+↓
+
+ContextBuilderService.build es invocado exactamente una vez.
+
+↓
+
+PromptBuilderService.build es invocado exactamente una vez.
+
+↓
+
+AIGatewayService.generate es invocado exactamente una vez.
+
+↓
+
+ResponseValidatorService.validate es invocado exactamente una vez.
+
+↓
+
+OutputFormatterService.format es invocado exactamente una vez.
+
+↓
+
+HtmlRendererService.render es invocado exactamente una vez.
+
+↓
+
+PdfGeneratorService.generate es invocado exactamente una vez.
+
+↓
+
+Result.ok({
+    document
+})
+
+Eliminar inmediatamente el archivo temporal.
+
+---
+
+## Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se agregó la invocación de PdfGeneratorService;
+- el resultado continúa neutralizado mediante void generatedPdf;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog;
+- no existe almacenamiento del PDF.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

@@ -1,0 +1,93 @@
+WO-002 — Inicialización del Backend (NestJS)
+
+Objetivo
+
+Crear únicamente el proyecto base del backend respetando la arquitectura definida en la documentación.
+
+Alcance
+
+1. Inicializar un proyecto NestJS dentro de /backend.
+
+2. Configurar TypeScript en modo estricto.
+
+Verificar explícitamente que estén activos:
+
+- strict
+- noImplicitAny
+- strictNullChecks
+- noUncheckedIndexedAccess
+
+3. NO crear ningún módulo funcional.
+
+No crear:
+
+- Client
+- Catalog
+- Template
+- AI
+- PDF
+- History
+- Authentication
+
+4. Crear únicamente la estructura técnica mínima.
+
+backend/
+    src/
+        application/
+            README.md
+        domain/
+            README.md
+        infrastructure/
+            README.md
+        presentation/
+            README.md
+
+Cada README debe contener únicamente una explicación breve de la responsabilidad de la capa.
+
+5. No instalar librerías adicionales.
+
+No instalar:
+
+Prisma
+
+Swagger
+
+Axios
+
+Puppeteer
+
+OpenAI
+
+Anthropic
+
+class-validator
+
+class-transformer
+
+6. No crear Docker.
+
+7. No crear modelos.
+
+8. No crear entidades.
+
+9. No crear controladores.
+
+10. No crear servicios de negocio.
+
+11. No crear casos de uso.
+
+12. Verificar que el proyecto compile correctamente.
+
+Ejecutar únicamente:
+
+nest build
+
+13. Al finalizar entregar:
+
+- resumen de cambios
+- árbol de carpetas
+- dependencias instaladas
+- resultado del build
+- confirmar que WO-002 quedó terminada
+
+Esperar la siguiente Orden de Trabajo.

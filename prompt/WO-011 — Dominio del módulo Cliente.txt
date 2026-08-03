@@ -1,0 +1,55 @@
+WO-011 — Dominio del módulo Cliente
+
+Objetivo
+
+Construir exclusivamente el dominio del módulo Cliente siguiendo Clean Architecture y DDD.
+
+Alcance
+
+Crear la carpeta:
+
+backend/src/domain/client/
+
+Implementar únicamente:
+
+- Client (Entidad)
+- ClientProps (interface)
+- ClientRepository (interface)
+
+La entidad Client deberá:
+
+- Extender AggregateRoot.
+- Utilizar UniqueEntityID.
+- Utilizar Email como Value Object.
+- Utilizar Phone como Value Object.
+- Utilizar TaxId como Value Object.
+- Utilizar Result y Guard para validar invariantes.
+- Tener un método estático create().
+
+No crear todavía:
+
+- Prisma Repository.
+- DTO.
+- Controller.
+- Service.
+- Casos de uso.
+- Migrations.
+- Modelos Prisma.
+
+No modificar:
+
+- Prisma.
+- Swagger.
+- Docker.
+- PostgreSQL.
+- Configuración existente.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado del build.
+4. Confirmación de que no existe infraestructura del módulo.
+5. Esperar aprobación.

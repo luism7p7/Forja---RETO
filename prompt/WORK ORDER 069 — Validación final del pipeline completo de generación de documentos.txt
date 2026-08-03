@@ -1,0 +1,122 @@
+WO-069 — Validación final del pipeline completo de generación de documentos
+
+Objetivo
+
+Realizar exclusivamente la validación final del pipeline completo implementado durante las Work Orders anteriores.
+
+No implementar nuevas funcionalidades.
+
+No modificar lógica existente.
+
+No modificar Domain.
+
+No modificar Infrastructure.
+
+No modificar Application.
+
+No modificar Controllers.
+
+No modificar DTOs.
+
+No modificar Modules.
+
+No modificar Prisma.
+
+No modificar Mappers.
+
+No modificar Repositories.
+
+No modificar Prompt Registry.
+
+No modificar ContextBuilderService.
+
+No modificar PromptBuilderService.
+
+No modificar AIGatewayService.
+
+No modificar ResponseValidatorService.
+
+No modificar OutputFormatterService.
+
+No modificar HtmlRendererService.
+
+No modificar PdfGeneratorService.
+
+No modificar GenerateDocumentUseCase.
+
+No modificar endpoints.
+
+No modificar ningún archivo existente salvo que sea absolutamente imprescindible para corregir un error de compilación provocado exclusivamente por la integración final. Si ocurre, detenerse y reportarlo antes de continuar.
+
+El objetivo de esta WO es confirmar que todo el pipeline construido funciona correctamente de extremo a extremo.
+
+Al finalizar ejecutar:
+
+npm run build
+
+Luego ejecutar:
+
+npx eslint src
+
+Luego ejecutar:
+
+npx prettier --check src
+
+Si eslint o prettier reportan errores en archivos preexistentes ajenos a esta WO, no corregirlos. Reportarlos explícitamente indicando que están fuera del alcance.
+
+Smoke test
+
+Crear un archivo temporal.
+
+Preparar un escenario completo con un DocumentRepository en memoria y el resto de servicios reales implementados durante las WOs anteriores.
+
+Verificar los siguientes escenarios:
+
+- Documento inexistente → Result.fail('Documento no encontrado.')
+- Documento existente → el pipeline completo se ejecuta en este orden exacto:
+
+1. ContextBuilderService.build()
+2. PromptBuilderService.build()
+3. AIGatewayService.generate()
+4. ResponseValidatorService.validate()
+5. OutputFormatterService.format()
+6. HtmlRendererService.render()
+7. PdfGeneratorService.generate()
+8. document.setPdf()
+9. documentRepository.save()
+
+Verificar además que:
+
+- Cada componente del pipeline fue invocado exactamente una vez.
+- El PDF retornado es exactamente el mismo almacenado dentro del Document.
+- El PDF persistido en el repositorio coincide exactamente con el PDF generado.
+- El resultado final continúa siendo:
+
+Result.ok({
+    document,
+    pdf
+})
+
+No agregar pruebas nuevas.
+
+No modificar comportamiento existente.
+
+Eliminar inmediatamente el archivo temporal.
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa indicando que el pipeline completo quedó validado de extremo a extremo y que no fue necesario modificar la implementación existente.
+
+Finalizar con:
+
+"Implementación del backend completada."

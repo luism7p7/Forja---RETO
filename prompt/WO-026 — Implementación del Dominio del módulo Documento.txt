@@ -1,0 +1,183 @@
+# WO-026 — Implementación del Dominio del módulo Documento
+
+## Objetivo
+
+Implementar únicamente la capa Domain del módulo Documento, siguiendo estrictamente el diseño aprobado en WO-025 y manteniendo exactamente el mismo patrón arquitectónico utilizado en los módulos Client, Catalog y Template.
+
+---
+
+## Alcance
+
+Crear únicamente la carpeta:
+
+backend/src/domain/document/
+
+con los siguientes archivos:
+
+- document.entity.ts
+- document-item.entity.ts
+- document.repository.ts
+- document-status.enum.ts
+- document-type.enum.ts
+- index.ts
+
+---
+
+## Requisitos
+
+### Document
+
+Implementar Document como AggregateRoot<DocumentProps>.
+
+Debe incluir:
+
+- Constructor privado.
+- Método estático create().
+- Validaciones mediante Guard.
+- Retorno mediante Result<Document, string>.
+- Uso de UniqueEntityID.
+- Uso de Money para los valores monetarios.
+
+Debe reutilizar exclusivamente la infraestructura ya existente:
+
+- AggregateRoot
+- Entity
+- Result
+- Guard
+- UniqueEntityID
+- Money
+
+No crear nuevas clases base.
+
+---
+
+### DocumentItem
+
+Implementar DocumentItem como Entity interna del agregado Document.
+
+Debe:
+
+- Extender Entity.
+- No ser AggregateRoot.
+- No tener repositorio propio.
+- Permanecer encapsulada dentro del agregado Document.
+
+---
+
+### Enums
+
+Crear únicamente:
+
+DocumentStatus
+
+con los estados definidos en WO-025.
+
+DocumentType
+
+con los tipos definidos en WO-025.
+
+---
+
+### Repository
+
+Crear únicamente:
+
+DocumentRepository
+
+siguiendo exactamente el mismo patrón de:
+
+- ClientRepository
+- CatalogRepository
+- TemplateRepository
+
+---
+
+## Operaciones de dominio
+
+Implementar únicamente las operaciones aprobadas en WO-025:
+
+- create(...)
+- addItem(...)
+- removeItem(...)
+- updateItemQuantity(...)
+- markAsGenerated(...)
+- markAsExported(...)
+- markAsSent(...)
+- archive()
+
+Los cálculos de:
+
+- subtotal
+- impuestos
+- descuentos
+- total
+
+deben permanecer encapsulados dentro del Aggregate.
+
+No exponer setters públicos para modificar los totales.
+
+---
+
+## Restricciones
+
+NO crear ni modificar:
+
+- Prisma
+- schema.prisma
+- migraciones
+- casos de uso
+- DTOs
+- Controllers
+- Modules
+- servicios NestJS
+- Infrastructure
+- Presentation
+- Application
+
+NO modificar:
+
+- Client
+- Catalog
+- Template
+- AppModule
+- Docker
+- Swagger
+- PostgreSQL
+
+---
+
+## Calidad
+
+Mantener exactamente el mismo estilo de código utilizado en los módulos existentes.
+
+Debe compilar correctamente bajo:
+
+- TypeScript strict
+- ESLint
+- Prettier
+
+sin warnings ni errores.
+
+---
+
+## IMPORTANTE
+
+Antes de escribir código:
+
+1. Revisa el diseño aprobado en WO-025.
+2. Revisa cómo están implementados Client, Catalog y Template.
+3. Mantén exactamente el mismo estilo, convenciones y arquitectura.
+4. No improvises nuevas abstracciones.
+5. Si encuentras alguna inconsistencia con WO-025, detente y repórtala antes de modificar código.
+
+---
+
+## Entregable esperado
+
+Al finalizar entrega únicamente:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de `nest build`.
+4. Confirmación de que únicamente se implementó la capa Domain.
+5. Espera mi aprobación antes de continuar con la siguiente Work Order.

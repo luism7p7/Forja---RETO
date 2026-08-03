@@ -1,0 +1,63 @@
+Perfecto.
+
+Aprobamos el Plan de Scaffolding con las siguientes decisiones arquitectónicas:
+
+1. Agrega una tarea previa T000 para verificar el entorno de desarrollo.
+2. La arquitectura será modular (vertical por módulos), no una estructura horizontal global.
+3. Prisma solo debe configurarse con datasource y generator. No crear modelos todavía.
+4. Agrega un README.md básico en backend con instrucciones para levantar el proyecto.
+
+Ahora comenzaremos la implementación.
+
+## Orden de Trabajo WO-001
+
+Objetivo:
+Preparar el entorno de desarrollo y la estructura mínima del proyecto.
+
+Alcance:
+
+T000 - Verificar el entorno de desarrollo.
+
+Verifica únicamente que existan y muestra la versión de:
+
+- Node.js
+- npm
+- Git
+- Docker
+- Docker Compose
+- Nest CLI (si no existe, indícalo pero no lo instales)
+- Prisma CLI (si no existe, indícalo pero no lo instales)
+
+Después:
+
+T001
+
+- Inicializa Git únicamente si aún no existe un repositorio.
+
+T002
+
+Crea únicamente la estructura mínima:
+
+/
+├── .ai/
+├── docs/
+├── backend/
+
+No crees frontend.
+
+No crees módulos.
+
+No generes código de negocio.
+
+No instales dependencias.
+
+No inicialices NestJS todavía.
+
+No ejecutes nada que modifique el sistema fuera del repositorio.
+
+Al finalizar:
+
+1. Resume lo realizado.
+2. Muestra el árbol de carpetas resultante.
+3. Indica si WO-001 quedó completada.
+4. Espera la siguiente Orden de Trabajo.

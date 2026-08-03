@@ -1,0 +1,212 @@
+# WORK ORDER 063 — Exponer GenerateDocumentUseCase mediante endpoint REST
+
+## Objetivo
+
+Exponer GenerateDocumentUseCase mediante un endpoint REST, siguiendo exactamente el patrón utilizado por los demás endpoints de DocumentController.
+
+En esta Work Order NO se implementa generación de documentos.
+
+NO se modifica la lógica del caso de uso.
+
+Únicamente se expone el endpoint.
+
+---
+
+## Alcance permitido
+
+Modificar únicamente:
+
+backend/src/presentation/document/document.controller.ts
+
+No modificar ningún otro archivo.
+
+---
+
+## Implementación
+
+Agregar un nuevo endpoint:
+
+POST
+
+/documents/:id/generate
+
+Siguiendo exactamente el mismo estilo usado por los demás endpoints del controller.
+
+Debe:
+
+1.
+
+Recibir:
+
+id
+
+desde @Param.
+
+2.
+
+Invocar exactamente:
+
+this.generateDocumentUseCase.execute({
+    documentId: id,
+});
+
+3.
+
+Si el Result es Failure:
+
+lanzar
+
+BadRequestException(result.error)
+
+siguiendo exactamente el patrón existente.
+
+4.
+
+Si el Result es Success:
+
+retornar
+
+result.value
+
+sin modificarlo.
+
+---
+
+## Constructor
+
+Inyectar únicamente:
+
+GenerateDocumentUseCase
+
+siguiendo exactamente el patrón usado por los demás casos de uso del controller.
+
+No modificar ninguna otra dependencia.
+
+---
+
+## Swagger
+
+Agregar únicamente:
+
+@ApiOperation()
+
+con una descripción consistente con el resto del controller.
+
+No agregar ejemplos.
+
+No agregar responses adicionales.
+
+---
+
+## No modificar
+
+- GenerateDocumentUseCase
+- DocumentModule
+- DTOs
+- Domain
+- Infrastructure
+- Prisma
+- AppModule
+
+---
+
+## Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/presentation/document
+
+Luego:
+
+npx prettier --check src/presentation/document
+
+---
+
+## Smoke Test
+
+Crear un archivo temporal.
+
+Instanciar DocumentController con mocks mínimos.
+
+Mockear GenerateDocumentUseCase.
+
+Verificar exactamente:
+
+### Escenario 1
+
+GenerateDocumentUseCase.execute()
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+DocumentController.generate()
+
+↓
+
+lanza
+
+BadRequestException
+
+con el mismo mensaje.
+
+---
+
+### Escenario 2
+
+GenerateDocumentUseCase.execute()
+
+↓
+
+Result.ok({
+    document
+})
+
+↓
+
+DocumentController.generate()
+
+↓
+
+retorna exactamente
+
+result.value
+
+sin modificar.
+
+Eliminar inmediatamente el archivo temporal.
+
+---
+
+## Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se agregó el endpoint POST /documents/:id/generate;
+- no se modificó GenerateDocumentUseCase;
+- no existe generación real de documentos;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

@@ -1,0 +1,145 @@
+WO-051 — Implementación de HTML Renderer (estructura base)
+
+Objetivo
+
+Implementar exclusivamente la estructura base del HTML Renderer.
+
+El HTML Renderer será el componente responsable de transformar el contenido generado por IA en HTML.
+
+Su único propósito en esta Work Order es definir la interfaz pública del componente.
+
+NO implementar renderizado real.
+
+NO implementar plantillas HTML.
+
+NO leer archivos.
+
+NO utilizar handlebars.
+
+NO utilizar ejs.
+
+NO utilizar nunjucks.
+
+NO utilizar templates.
+
+NO utilizar librerías externas.
+
+NO implementar PDF.
+
+NO integrar con OutputFormatterService.
+
+NO integrar con ResponseValidatorService.
+
+NO integrar con AIGatewayService.
+
+NO integrar con PromptBuilderService.
+
+NO integrar con ContextBuilderService.
+
+NO modificar ningún caso de uso existente.
+
+NO crear endpoints.
+
+NO modificar Controllers.
+
+NO modificar Modules.
+
+NO modificar DTOs.
+
+NO modificar Domain.
+
+NO modificar Infrastructure existente.
+
+NO modificar Prisma.
+
+NO modificar migraciones.
+
+NO modificar Prompt Registry.
+
+NO modificar resources/.
+
+Debe implementarse únicamente una clase TypeScript pura.
+
+La clase debe llamarse:
+
+HtmlRendererService
+
+Debe ubicarse en:
+
+backend/src/infrastructure/rendering/html-renderer.service.ts
+
+Debe existir un único método público:
+
+render(content: string): RenderedHtml
+
+Debe definir localmente el tipo mínimo:
+
+export interface RenderedHtml {
+  html: string;
+}
+
+En esta Work Order el método NO procesa el contenido recibido.
+
+Debe retornar siempre exactamente:
+
+{
+  html: ''
+}
+
+El parámetro content debe mantenerse para definir la API pública futura.
+
+Si no se utiliza, evitar warnings utilizando:
+
+void content;
+
+Crear además:
+
+backend/src/infrastructure/rendering/index.ts
+
+exportando únicamente:
+
+export * from './html-renderer.service';
+
+No modificar ningún otro archivo.
+
+--------------------------------------------------
+
+Entregables
+
+1. Resumen técnico.
+
+2. Archivos creados/modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado de un smoke test temporal que únicamente verifique:
+
+const renderer = new HtmlRendererService();
+
+const result = renderer.render('contenido cualquiera');
+
+result
+
+debe producir exactamente:
+
+{
+  html: ''
+}
+
+El archivo temporal deberá eliminarse inmediatamente después.
+
+6. Confirmar expresamente que:
+
+- no existe renderizado HTML real;
+- no existen plantillas;
+- no existe integración con IA;
+- no existe integración con OutputFormatter;
+- no existe integración con PDF;
+- no existe integración con ningún caso de uso;
+- únicamente quedó creada la estructura base del componente.
+
+No implementar nada que no haya sido solicitado.
+
+Al finalizar, detenerse y esperar aprobación antes del siguiente Work Order.

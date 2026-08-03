@@ -1,0 +1,77 @@
+WO-005 — Configuración de Prisma ORM
+
+Objetivo
+
+Preparar Prisma ORM como capa de acceso a datos del proyecto, sin definir todavía el modelo de dominio.
+
+Alcance
+
+1. Instalar únicamente las dependencias necesarias para Prisma:
+   - prisma
+   - @prisma/client
+
+2. Inicializar Prisma dentro del proyecto backend.
+
+3. Crear la carpeta prisma/.
+
+4. Configurar schema.prisma utilizando PostgreSQL como datasource.
+
+5. Configurar el generator para Prisma Client.
+
+6. Utilizar DATABASE_URL proveniente de ConfigModule y del archivo .env.
+
+7. No definir ningún modelo (model).
+
+8. No crear migraciones.
+
+9. No ejecutar db push.
+
+10. No ejecutar migrate dev.
+
+11. Ejecutar únicamente:
+    - prisma generate
+
+12. Crear la infraestructura base para Prisma dentro de:
+
+backend/src/infrastructure/prisma/
+
+Incluyendo:
+
+- prisma.module.ts
+- prisma.service.ts
+
+13. PrismaService debe extender PrismaClient siguiendo las buenas prácticas de NestJS.
+
+14. No conectar todavía ningún módulo funcional a Prisma.
+
+Restricciones
+
+- No crear modelos.
+- No crear tablas.
+- No crear migraciones.
+- No crear entidades.
+- No crear repositorios.
+- No crear casos de uso.
+- No crear controladores.
+- No modificar Docker.
+- No modificar PostgreSQL.
+- No instalar librerías adicionales fuera de Prisma.
+
+Criterios de aceptación
+
+- Prisma queda correctamente configurado.
+- prisma generate ejecuta sin errores.
+- El proyecto compila correctamente.
+- No existen modelos definidos.
+- No existen migraciones.
+- No existen cambios fuera del alcance.
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Dependencias instaladas.
+3. Archivos creados o modificados.
+4. Resultado de prisma generate.
+5. Resultado de nest build.
+6. Confirmación de que no existen modelos ni migraciones.
+7. Esperar aprobación antes de continuar.

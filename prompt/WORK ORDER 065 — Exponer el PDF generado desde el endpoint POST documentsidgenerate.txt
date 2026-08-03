@@ -1,0 +1,198 @@
+# WORK ORDER 065 — Exponer el PDF generado desde el endpoint POST /documents/:id/generate
+
+## Objetivo
+
+Modificar exclusivamente el endpoint:
+
+POST /documents/:id/generate
+
+para que exponga completamente el nuevo resultado de GenerateDocumentUseCase.
+
+Hasta la WO-064 el caso de uso retorna:
+
+Result.ok({
+    document,
+    pdf,
+})
+
+pero el controller simplemente retorna result.getValue() sin ninguna validación adicional.
+
+En esta WO NO se cambia el formato de respuesta.
+
+Únicamente se verifica que el endpoint propague correctamente el nuevo campo pdf.
+
+---
+
+## Alcance permitido
+
+Modificar únicamente:
+
+backend/src/presentation/document/document.controller.ts
+
+No modificar ningún otro archivo.
+
+---
+
+## Implementación
+
+Mantener exactamente la lógica existente:
+
+const result =
+    await this.generateDocumentUseCase.execute({
+        documentId: id,
+    });
+
+if (result.isFailure) {
+    throw new BadRequestException(
+        result.getError(),
+    );
+}
+
+return result.getValue();
+
+No crear DTO.
+
+No transformar Uint8Array.
+
+No convertir Base64.
+
+No usar StreamableFile.
+
+No usar Response.
+
+No usar Express Response.
+
+No cambiar Content-Type.
+
+No agregar headers.
+
+No descargar archivos.
+
+Simplemente verificar que el endpoint devuelve íntegramente el nuevo objeto:
+
+{
+    document,
+    pdf
+}
+
+producido por GenerateDocumentUseCase.
+
+Si no requiere modificación de código porque ya propaga correctamente el nuevo resultado, no introducir cambios innecesarios.
+
+---
+
+## No modificar
+
+- GenerateDocumentUseCase
+- DocumentModule
+- DTOs
+- Domain
+- Infrastructure
+- Servicios IA
+- Renderizado
+- PDF Generator
+
+No tocar ningún otro archivo.
+
+---
+
+## Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/presentation/document
+
+Luego:
+
+npx prettier --check src/presentation/document
+
+---
+
+## Smoke Test
+
+Crear un archivo temporal.
+
+Instanciar DocumentController con mocks mínimos.
+
+Mockear GenerateDocumentUseCase.
+
+Verificar exactamente:
+
+### Escenario 1
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+El controller lanza
+
+BadRequestException
+
+con el mismo mensaje.
+
+---
+
+### Escenario 2
+
+Result.ok({
+
+    document,
+
+    pdf
+
+})
+
+↓
+
+controller.generate(...)
+
+retorna exactamente
+
+result.getValue()
+
+sin modificar:
+
+- document
+- pdf
+
+Verificar además:
+
+- pdf sigue siendo Uint8Array.
+- document es exactamente la misma referencia.
+
+Eliminar inmediatamente el archivo temporal.
+
+---
+
+## Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se modificó DocumentController (o confirmar que no fue necesario modificar código);
+- el endpoint expone document y pdf;
+- no existe descarga de archivos;
+- no existe Base64;
+- no existe StreamableFile;
+- no existen headers HTTP especiales;
+- no existe persistencia;
+- no existe GenerationLog.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

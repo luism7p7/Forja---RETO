@@ -1,0 +1,92 @@
+WO-006 — Configuración de Swagger / OpenAPI
+
+Objetivo
+
+Configurar la infraestructura de documentación automática de la API utilizando Swagger/OpenAPI, siguiendo lo definido en docs/11-api-design.md.
+
+Alcance
+
+1. Instalar únicamente las dependencias necesarias para Swagger:
+   - @nestjs/swagger
+   - swagger-ui-express
+
+2. Configurar Swagger en backend/src/main.ts.
+
+3. La documentación deberá quedar disponible en:
+
+   /api/docs
+
+4. La API deberá utilizar como prefijo global:
+
+   /api/v1
+
+5. Configurar el documento OpenAPI con la siguiente información:
+
+Título:
+Forja AI Studio API
+
+Descripción:
+API para la generación inteligente de documentos comerciales mediante IA.
+
+Versión:
+1.0.0
+
+6. Habilitar soporte para:
+
+- Tags
+- DTOs
+- Bearer Authentication (solo la configuración, aún sin implementar autenticación).
+
+7. No crear endpoints nuevos.
+
+8. No modificar AppController.
+
+9. No crear controladores.
+
+10. No crear DTOs.
+
+11. No crear módulos funcionales.
+
+12. No modificar Prisma.
+
+13. No modificar Docker.
+
+14. No modificar PostgreSQL.
+
+15. No modificar ConfigModule.
+
+16. Verificar que la aplicación compile correctamente.
+
+17. Verificar que Swagger quede accesible en:
+
+http://localhost:3000/api/docs
+
+(si el puerto cambia, usar el configurado por ConfigService).
+
+Restricciones
+
+- No crear lógica de negocio.
+- No crear autenticación.
+- No crear entidades.
+- No crear repositorios.
+- No crear casos de uso.
+- No instalar ninguna dependencia distinta de Swagger.
+- Mantener el alcance exclusivamente en infraestructura.
+
+Criterios de aceptación
+
+- Swagger correctamente configurado.
+- Prefijo global /api/v1 funcionando.
+- Documentación disponible en /api/docs.
+- Build exitoso.
+- Sin modificaciones fuera del alcance.
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Dependencias instaladas.
+3. Archivos creados o modificados.
+4. Resultado de nest build.
+5. Confirmación de acceso a Swagger.
+6. Confirmación de que no se creó lógica de negocio.
+7. Esperar aprobación antes de continuar.

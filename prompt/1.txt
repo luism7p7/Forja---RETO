@@ -1,0 +1,41 @@
+Perfecto.
+
+Comenzaremos oficialmente el Sprint 0.
+
+En este sprint NO debes generar código.
+
+NO debes crear archivos.
+
+NO debes instalar dependencias.
+
+NO debes ejecutar comandos.
+
+NO debes modificar la arquitectura.
+
+Tu única responsabilidad es producir el Plan de Scaffolding del proyecto.
+
+Basándote en toda la documentación que ya revisaste (.ai/claude y docs), genera un plan técnico detallado para construir el proyecto.
+
+Divide el plan en tareas pequeñas y ordenadas.
+
+Para cada tarea indica:
+
+- ID (T001, T002, etc.)
+- Nombre
+- Objetivo
+- Descripción
+- Archivos o carpetas involucradas
+- Dependencias
+- Riesgos
+- Criterios de aceptación
+- Estimación (S, M o L)
+
+Reglas:
+
+- No inventes nuevas tecnologías.
+- No cambies la arquitectura definida.
+- No propongas nuevas librerías sin justificarlo.
+- Respeta Clean Architecture, SOLID y la organización por módulos.
+- El resultado debe servir como backlog técnico ejecutable.
+
+Al finalizar, espera mi aprobación antes de pasar a la implementación de cualquier tarea.

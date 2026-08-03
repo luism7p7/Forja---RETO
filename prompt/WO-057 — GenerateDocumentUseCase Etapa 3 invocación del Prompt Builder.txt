@@ -1,0 +1,213 @@
+WO-057 — GenerateDocumentUseCase (Etapa 3: invocación del Prompt Builder)
+
+Objetivo
+
+Implementar exclusivamente la tercera etapa de GenerateDocumentUseCase.
+
+Esta Work Order únicamente permitirá invocar PromptBuilderService utilizando el contexto construido por ContextBuilderService.
+
+NO implementar ninguna otra etapa del pipeline.
+
+NO llamar IA.
+
+NO validar respuestas.
+
+NO formatear contenido.
+
+NO renderizar HTML.
+
+NO generar PDF.
+
+NO persistir cambios.
+
+NO modificar estado del documento.
+
+NO registrar GenerationLog.
+
+--------------------------------------------------
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+--------------------------------------------------
+
+Implementación
+
+Mantener íntegramente toda la lógica implementada en WO-055 y WO-056.
+
+El flujo debe quedar así:
+
+1.
+
+Recuperar el Documento.
+
+2.
+
+Construir el Contexto utilizando exactamente la firma real existente de:
+
+this.contextBuilderService.build(...)
+
+(respetando el contrato actual del proyecto).
+
+3.
+
+Invocar exactamente:
+
+const prompt = this.promptBuilderService.build(context);
+
+Si la firma real de PromptBuilderService.build() difiere del ejemplo anterior, ADAPTAR LA LLAMADA AL TIPO REAL EXISTENTE, sin modificar PromptBuilderService ni utilizar casts.
+
+4.
+
+Neutralizar inmediatamente el resultado:
+
+void prompt;
+
+5.
+
+No utilizar el prompt.
+
+6.
+
+No invocar ningún otro servicio.
+
+7.
+
+Retornar exactamente:
+
+Result.ok({
+    document,
+})
+
+--------------------------------------------------
+
+Las siguientes dependencias deben permanecer completamente sin uso:
+
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+Eliminar únicamente el void correspondiente a PromptBuilderService si ahora deja de ser necesario.
+
+Mantener los demás void intactos.
+
+--------------------------------------------------
+
+No modificar:
+
+GenerateDocumentRequest
+
+GenerateDocumentResponse
+
+Constructor
+
+Firma de execute()
+
+ContextBuilderService
+
+PromptBuilderService
+
+--------------------------------------------------
+
+Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Ejecutar:
+
+npx eslint src/application/document
+
+Ejecutar:
+
+npx prettier --check src/application/document
+
+--------------------------------------------------
+
+Smoke test
+
+Crear un archivo temporal.
+
+Utilizar:
+
+- DocumentRepository en memoria.
+- ContextBuilderService real.
+- PromptBuilderService real.
+- El resto de servicios como stubs existentes.
+
+Verificar exactamente:
+
+Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+ContextBuilderService.build no es invocado.
+
+↓
+
+PromptBuilderService.build no es invocado.
+
+--------------------------------------------------
+
+Escenario 2
+
+Documento existente
+
+↓
+
+ContextBuilderService.build es invocado exactamente una vez.
+
+↓
+
+PromptBuilderService.build es invocado exactamente una vez.
+
+↓
+
+Result.ok({
+    document
+})
+
+No invocar ningún otro servicio.
+
+Eliminar inmediatamente el archivo temporal.
+
+--------------------------------------------------
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se agregó la invocación de PromptBuilderService;
+- el prompt construido no se utiliza todavía;
+- no existe integración con IA;
+- no existe renderizado;
+- no existe PDF;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Esperar mi aprobación antes de continuar con el siguiente Work Order.

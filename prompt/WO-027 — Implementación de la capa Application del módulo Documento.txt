@@ -1,0 +1,91 @@
+# WO-027 — Implementación de la capa Application del módulo Documento
+
+## Objetivo
+
+Implementar únicamente la capa Application del módulo Documento, siguiendo exactamente el mismo patrón utilizado en los módulos Client, Catalog y Template.
+
+---
+
+## Alcance
+
+Crear únicamente:
+
+backend/src/application/document/use-cases/
+
+con los siguientes archivos:
+
+- create-document.use-case.ts
+- update-document.use-case.ts
+- delete-document.use-case.ts
+- get-document.use-case.ts
+- list-documents.use-case.ts
+- index.ts
+
+---
+
+## Requisitos
+
+Cada caso de uso debe:
+
+- Depender únicamente de DocumentRepository.
+- No utilizar decoradores de NestJS.
+- No conocer Prisma.
+- No conocer HTTP.
+- No conocer Controllers.
+- No conocer DTOs.
+- No importar Infrastructure.
+- Retornar Result<T, string>.
+- Tener Request y Response tipados.
+- Recibir el repositorio únicamente por constructor.
+
+Todos los casos de uso deben permanecer como stubs, igual que se hizo inicialmente con Client, Catalog y Template.
+
+Cada execute() debe devolver únicamente:
+
+Result.fail('XUseCase.execute no está implementado todavía.')
+
+No implementar todavía lógica de negocio.
+
+---
+
+## Restricciones
+
+No crear:
+
+- Prisma
+- schema.prisma
+- migraciones
+- DTOs
+- Controllers
+- Modules
+- servicios NestJS
+- Infrastructure
+- Presentation
+
+No modificar ningún archivo existente.
+
+---
+
+## Calidad
+
+Mantener exactamente el mismo estilo utilizado en los demás módulos.
+
+Debe compilar correctamente bajo:
+
+- TypeScript strict
+- ESLint
+- Prettier
+
+sin warnings ni errores.
+
+---
+
+## Entregable esperado
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de nest build.
+4. Confirmación de que no se implementó lógica de negocio.
+5. Esperar mi aprobación antes de continuar.

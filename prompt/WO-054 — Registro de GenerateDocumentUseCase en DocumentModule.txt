@@ -1,0 +1,115 @@
+WO-054 — Registro de GenerateDocumentUseCase en DocumentModule (estructura base)
+
+Objetivo
+
+Registrar GenerateDocumentUseCase dentro de DocumentModule siguiendo exactamente el mismo patrón utilizado por los demás Use Cases del módulo Document.
+
+Esta Work Order únicamente debe preparar el wiring de dependencias.
+
+NO implementar lógica de generación.
+
+NO crear endpoints.
+
+NO modificar DocumentController.
+
+NO modificar DTOs.
+
+NO modificar Domain.
+
+NO modificar Infrastructure.
+
+NO modificar Prisma.
+
+NO modificar schema.prisma.
+
+NO modificar migraciones.
+
+NO modificar ningún servicio del pipeline.
+
+NO modificar GenerateDocumentUseCase.
+
+NO modificar Prompt Registry.
+
+NO modificar AppModule.
+
+Únicamente registrar el nuevo caso de uso dentro de DocumentModule.
+
+--------------------------------------------------
+
+Modificar únicamente:
+
+backend/src/presentation/document/document.module.ts
+
+Agregar únicamente el provider correspondiente a GenerateDocumentUseCase.
+
+Debe utilizar exactamente el mismo patrón usado por los demás Use Cases:
+
+provide: GenerateDocumentUseCase
+
+useFactory
+
+inject
+
+Las dependencias deberán inyectarse en el mismo orden definido por el constructor de GenerateDocumentUseCase.
+
+No crear providers adicionales.
+
+No modificar ningún provider existente.
+
+No registrar endpoints.
+
+No modificar Controllers.
+
+--------------------------------------------------
+
+Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Ejecutar:
+
+npx eslint src/presentation/document
+
+Ejecutar:
+
+npx prettier --check src/presentation/document
+
+--------------------------------------------------
+
+Smoke test
+
+Levantar únicamente el grafo de dependencias del módulo Document y verificar que NestJS puede resolver GenerateDocumentUseCase correctamente.
+
+No invocar execute().
+
+No generar documentos.
+
+No crear archivos.
+
+Eliminar inmediatamente cualquier archivo temporal utilizado para la prueba.
+
+--------------------------------------------------
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- GenerateDocumentUseCase quedó registrado en DocumentModule.
+- No existe endpoint de generación.
+- No existe integración funcional con IA.
+- No existe generación de documentos.
+- No existe modificación del comportamiento actual del módulo Document.
+
+Esperar mi aprobación antes de continuar con el siguiente Work Order.

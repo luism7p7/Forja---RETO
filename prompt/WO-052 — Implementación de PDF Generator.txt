@@ -1,0 +1,153 @@
+WO-052 — Implementación de PDF Generator (estructura base)
+
+Objetivo
+
+Implementar exclusivamente la estructura base del PDF Generator.
+
+El PDF Generator será el componente responsable de transformar el HTML renderizado en un documento PDF.
+
+Su único propósito en esta Work Order es definir la interfaz pública del componente.
+
+NO implementar generación real de PDF.
+
+NO utilizar Puppeteer.
+
+NO utilizar Playwright.
+
+NO utilizar pdf-lib.
+
+NO utilizar pdfkit.
+
+NO utilizar ninguna librería externa.
+
+NO implementar renderizado.
+
+NO implementar HTML.
+
+NO implementar persistencia.
+
+NO integrar con HtmlRendererService.
+
+NO integrar con OutputFormatterService.
+
+NO integrar con ResponseValidatorService.
+
+NO integrar con AIGatewayService.
+
+NO integrar con PromptBuilderService.
+
+NO integrar con ContextBuilderService.
+
+NO modificar ningún caso de uso existente.
+
+NO crear endpoints.
+
+NO modificar Controllers.
+
+NO modificar Modules.
+
+NO modificar DTOs.
+
+NO modificar Domain.
+
+NO modificar Infrastructure existente.
+
+NO modificar Prisma.
+
+NO modificar schema.prisma.
+
+NO modificar migraciones.
+
+NO modificar Prompt Registry.
+
+NO modificar resources/.
+
+Debe implementarse únicamente una clase TypeScript pura.
+
+La clase debe llamarse:
+
+PdfGeneratorService
+
+Debe ubicarse en:
+
+backend/src/infrastructure/rendering/pdf-generator.service.ts
+
+Debe exponer únicamente un método público:
+
+generate(html: string): GeneratedPdf
+
+Debe definir localmente el tipo mínimo:
+
+export interface GeneratedPdf {
+  pdf: Uint8Array;
+}
+
+El parámetro html debe mantenerse para definir la API pública futura.
+
+Como en esta Work Order no existe generación de PDF, el parámetro deberá neutralizarse utilizando:
+
+void html;
+
+El método deberá retornar siempre exactamente:
+
+{
+  pdf: new Uint8Array()
+}
+
+No generar archivos.
+
+No escribir al disco.
+
+No utilizar Buffer.
+
+No utilizar Streams.
+
+No utilizar Base64.
+
+Modificar únicamente:
+
+backend/src/infrastructure/rendering/index.ts
+
+agregando únicamente:
+
+export * from './pdf-generator.service';
+
+No modificar ningún otro archivo.
+
+--------------------------------------------------
+
+Entregables
+
+1. Resumen técnico.
+
+2. Archivos creados/modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado de un smoke test temporal que únicamente verifique:
+
+const generator = new PdfGeneratorService();
+
+const result = generator.generate('<html></html>');
+
+result
+
+debe producir exactamente una estructura cuyo campo pdf sea una instancia de Uint8Array con longitud 0.
+
+Eliminar inmediatamente el archivo temporal al finalizar.
+
+6. Confirmar expresamente que:
+
+- no existe generación real de PDF;
+- no existe Puppeteer;
+- no existe Playwright;
+- no existe integración con HtmlRendererService;
+- no existe integración con IA;
+- no existe integración con ningún caso de uso;
+- únicamente quedó creada la estructura base del componente PdfGeneratorService.
+
+No implementar nada fuera del alcance descrito.
+
+Al finalizar detenerse y esperar mi aprobación antes del siguiente Work Order.

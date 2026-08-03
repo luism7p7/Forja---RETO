@@ -1,0 +1,75 @@
+WO-008 — Configuración global del Exception Filter
+
+Objetivo
+
+Implementar el manejo global de excepciones del backend siguiendo el formato definido en docs/11-api-design.md.
+
+Alcance
+
+1. Crear un Exception Filter global.
+
+2. Ubicarlo en:
+
+backend/src/presentation/filters/
+
+3. Manejar como mínimo:
+
+- HttpException
+- Error
+- Excepciones no controladas
+
+4. Todas las respuestas de error deberán seguir el formato:
+
+{
+  success: false,
+  error: {
+    code: string,
+    message: string,
+    details: any
+  },
+  timestamp: string,
+  path: string
+}
+
+5. Registrar el filtro globalmente en main.ts.
+
+6. Mantener compatibilidad con ValidationPipe.
+
+7. No crear excepciones de negocio todavía.
+
+8. No modificar Swagger.
+
+9. No modificar Prisma.
+
+10. No modificar Docker.
+
+11. No modificar PostgreSQL.
+
+12. No crear lógica de negocio.
+
+13. Verificar que el proyecto compile correctamente.
+
+Restricciones
+
+- No crear módulos funcionales.
+- No crear controladores.
+- No crear entidades.
+- No crear repositorios.
+- No crear casos de uso.
+- No crear autenticación.
+
+Criterios de aceptación
+
+- Exception Filter registrado globalmente.
+- Formato de error unificado.
+- Build exitoso.
+- Sin modificaciones fuera del alcance.
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de nest build.
+4. Confirmación del formato de error.
+5. Confirmación de que no existe lógica de negocio.
+6. Esperar aprobación antes de continuar.

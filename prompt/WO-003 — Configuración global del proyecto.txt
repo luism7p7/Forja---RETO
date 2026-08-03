@@ -1,0 +1,45 @@
+Implementa la WO-003 siguiendo estrictamente la documentación del proyecto.
+
+Objetivo:
+Construir únicamente la infraestructura de configuración global.
+
+Alcance:
+
+- Instalar únicamente @nestjs/config.
+- Crear backend/.env.example.
+- Crear backend/src/infrastructure/config/.
+- Implementar configuration.ts utilizando registerAs().
+- Implementar env.validation.ts para validar variables obligatorias.
+- Registrar ConfigModule.forRoot() como global.
+- Cargar automáticamente el archivo .env.
+- Utilizar ConfigService como única fuente de configuración.
+- Preparar las variables:
+  APP_NAME
+  NODE_ENV
+  PORT
+  DATABASE_URL
+  CLAUDE_PROXY_URL
+  CLAUDE_API_KEY
+  JWT_SECRET
+  JWT_EXPIRES_IN
+  LOG_LEVEL
+
+Restricciones:
+
+- No instalar ninguna otra librería.
+- No crear módulos funcionales.
+- No crear controladores.
+- No crear servicios.
+- No crear entidades.
+- No crear DTO.
+- No configurar Prisma.
+- No configurar Swagger.
+- No conectar PostgreSQL.
+- No modificar la arquitectura existente.
+
+Al finalizar entrega:
+
+- Resumen técnico.
+- Dependencias instaladas.
+- Árbol de archivos modificados.
+- Resultado del build.

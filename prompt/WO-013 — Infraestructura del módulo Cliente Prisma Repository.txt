@@ -1,0 +1,65 @@
+WO-013 — Infraestructura del módulo Cliente (Prisma Repository)
+
+Objetivo
+
+Implementar la infraestructura de persistencia del módulo Cliente siguiendo Clean Architecture.
+
+Alcance
+
+Crear la estructura:
+
+backend/src/infrastructure/persistence/prisma/client/
+
+Implementar únicamente:
+
+- PrismaClientRepository
+- ClientMapper
+
+PrismaClientRepository debe:
+
+- Implementar ClientRepository.
+- Utilizar PrismaService.
+- No contener lógica de negocio.
+- Limitarse a persistencia.
+
+ClientMapper debe:
+
+- Convertir Client ⇄ Prisma.
+- No contener reglas de negocio.
+- Ser completamente estático.
+
+No crear todavía:
+
+- Controller
+- DTO
+- Endpoints
+- Módulo Nest
+- Servicios HTTP
+
+No modificar:
+
+- Dominio.
+- Casos de uso.
+- Docker.
+- Swagger.
+
+Si para implementar el repositorio es estrictamente necesario definir el modelo `Client` en `schema.prisma`, puedes hacerlo.
+
+En ese caso:
+
+- Crear únicamente el modelo Client.
+- Crear la primera migración.
+- Ejecutar únicamente prisma migrate dev.
+- Generar el cliente Prisma.
+- No crear ningún otro modelo.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de prisma migrate.
+4. Resultado de nest build.
+5. Confirmación de que no existe API.
+6. Esperar aprobación.

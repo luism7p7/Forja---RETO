@@ -1,0 +1,127 @@
+WO-050 — Implementación de Output Formatter (estructura base)
+
+Objetivo
+
+Implementar exclusivamente la estructura base del Output Formatter.
+
+El Output Formatter será el componente responsable de transformar el contenido validado producido por la IA al formato que consumirá posteriormente el HTML Renderer.
+
+Su único propósito en esta Work Order es definir la interfaz pública del componente.
+
+No implementar formateo real.
+
+No implementar HTML.
+
+No implementar Markdown.
+
+No implementar JSON.
+
+No implementar plantillas.
+
+No implementar renderizado.
+
+No implementar PDF.
+
+No implementar persistencia.
+
+No implementar integración con Prompt Registry.
+
+No implementar integración con ContextBuilderService.
+
+No implementar integración con PromptBuilderService.
+
+No implementar integración con AIGatewayService.
+
+No implementar integración con ResponseValidatorService.
+
+No modificar ningún caso de uso existente.
+
+No modificar ningún Controller.
+
+No modificar ningún Module.
+
+No modificar ningún DTO.
+
+No modificar Domain.
+
+No modificar Infrastructure existente.
+
+No modificar Prisma.
+
+No modificar schema.prisma.
+
+No modificar migraciones.
+
+No crear endpoints.
+
+No agregar lógica de negocio.
+
+No agregar validaciones.
+
+No agregar dependencias de NestJS.
+
+No usar decorators.
+
+No usar ConfigService.
+
+No usar HttpModule.
+
+No usar PrismaService.
+
+No usar librerías externas.
+
+Implementar únicamente una clase TypeScript pura.
+
+Ubicación
+
+backend/src/application/ai/output-formatter.service.ts
+
+La clase deberá exponer únicamente un método público.
+
+Debe reutilizar exclusivamente tipos ya existentes cuando sea posible.
+
+Si necesita definir un tipo de salida mínimo, hacerlo dentro del mismo archivo.
+
+El método deberá devolver únicamente una estructura mínima vacía que represente el resultado del formateo.
+
+No generar contenido.
+
+No transformar contenido.
+
+No modificar el texto recibido.
+
+No realizar ninguna operación.
+
+El objetivo es dejar preparada únicamente la interfaz pública para futuras Work Orders.
+
+Exportar el servicio desde:
+
+backend/src/application/ai/index.ts
+
+Al finalizar:
+
+1. Ejecutar nest build.
+
+2. Ejecutar eslint.
+
+3. Ejecutar prettier --check.
+
+4. Realizar un smoke test temporal que instancie OutputFormatterService, invoque el método público y verifique que retorna exactamente la estructura mínima esperada.
+
+Eliminar inmediatamente el archivo temporal del smoke test.
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos creados/modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación de que únicamente se implementó la estructura base del Output Formatter y que no existe todavía ninguna integración con IA, HTML Renderer, PDF Generator ni GenerateDocumentUseCase.
+
+Esperar mi aprobación antes de continuar.

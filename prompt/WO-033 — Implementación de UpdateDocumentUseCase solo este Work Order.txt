@@ -1,0 +1,83 @@
+WO-033 — Implementación de UpdateDocumentUseCase (solo este Work Order)
+
+Objetivo:
+Implementar únicamente la lógica de negocio de UpdateDocumentUseCase del módulo Documento.
+
+Alcance permitido:
+- Modificar exclusivamente:
+  - backend/src/application/document/use-cases/update-document.use-case.ts
+
+No crear ni modificar ningún otro archivo.
+
+Requisitos:
+
+1. Implementar execute().
+
+2. Construir un UniqueEntityID a partir de request.id.
+
+3. Obtener el documento mediante:
+
+   this.documentRepository.findById(id)
+
+4. Si el documento no existe:
+
+   retornar
+
+   Result.fail('Documento no encontrado.')
+
+5. Si existe:
+
+   - actualizar únicamente la moneda cuando request.currency venga definida.
+   - utilizar exclusivamente los mecanismos públicos ya existentes del agregado Document.
+   - si el agregado actualmente no expone una operación pública para modificar la moneda, NO modificar el dominio ni agregar setters; en ese caso retornar:
+
+     Result.fail('UpdateDocumentUseCase.execute no puede actualizar la moneda con la API actual del dominio.')
+
+6. Si la actualización es posible:
+
+   - persistir mediante
+
+     this.documentRepository.save(document)
+
+   - retornar
+
+     Result.ok<UpdateDocumentResponse, string>({
+       document,
+     });
+
+7. No implementar:
+
+   - actualización de items
+   - generación IA
+   - render HTML
+   - PDF
+   - exportación
+   - cambios de estado
+   - cálculos financieros
+   - consultas a Cliente
+   - consultas a Catálogo
+   - consultas a Plantillas
+
+8. No modificar:
+
+   - Domain
+   - Repository
+   - Prisma
+   - DTOs
+   - Controllers
+   - Modules
+   - schema.prisma
+   - migraciones
+   - otros casos de uso
+
+9. Mantener exactamente las interfaces Request y Response existentes.
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivo modificado.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado de un smoke test.
+6. Confirmación explícita de que ningún otro archivo fue modificado.
+7. Esperar aprobación antes de continuar con el siguiente Work Order.

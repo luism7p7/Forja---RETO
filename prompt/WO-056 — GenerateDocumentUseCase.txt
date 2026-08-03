@@ -1,0 +1,179 @@
+WO-056 — GenerateDocumentUseCase (Etapa 2: invocación del Context Builder)
+
+Objetivo
+
+Implementar exclusivamente la segunda etapa de GenerateDocumentUseCase.
+
+Esta Work Order únicamente permitirá invocar ContextBuilderService utilizando el Documento recuperado en la WO-055.
+
+NO implementar ninguna otra etapa del pipeline.
+
+NO construir prompts.
+
+NO llamar IA.
+
+NO validar respuestas.
+
+NO formatear contenido.
+
+NO renderizar HTML.
+
+NO generar PDF.
+
+NO persistir cambios.
+
+NO modificar estado del documento.
+
+NO registrar GenerationLog.
+
+--------------------------------------------------
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+--------------------------------------------------
+
+Implementación
+
+Mantener íntegramente la lógica implementada en WO-055.
+
+Después de recuperar exitosamente el Documento:
+
+Invocar exactamente:
+
+const context = this.contextBuilderService.build({
+    document,
+});
+
+No utilizar el contexto.
+
+Neutralizar inmediatamente con:
+
+void context;
+
+No invocar ningún otro servicio.
+
+No guardar el documento.
+
+No modificar el documento.
+
+El resultado final del método debe seguir siendo exactamente:
+
+Result.ok({
+    document,
+})
+
+--------------------------------------------------
+
+Las siguientes dependencias deben permanecer completamente sin uso:
+
+- PromptBuilderService
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+Mantener los void correspondientes.
+
+--------------------------------------------------
+
+No modificar:
+
+GenerateDocumentRequest
+
+GenerateDocumentResponse
+
+Constructor
+
+Firma de execute()
+
+--------------------------------------------------
+
+Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Ejecutar:
+
+npx eslint src/application/document
+
+Ejecutar:
+
+npx prettier --check src/application/document
+
+--------------------------------------------------
+
+Smoke test
+
+Crear un archivo temporal.
+
+Utilizar:
+
+- DocumentRepository en memoria.
+- ContextBuilderService real.
+- El resto de servicios como stubs existentes.
+
+Verificar exactamente:
+
+Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+Escenario 2
+
+Documento existente
+
+↓
+
+ContextBuilderService.build(...)
+es invocado exactamente una vez.
+
+↓
+
+Result.ok({
+document
+})
+
+No invocar ningún otro servicio.
+
+Eliminar inmediatamente el archivo temporal.
+
+--------------------------------------------------
+
+Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmar expresamente que:
+
+- únicamente se agregó la invocación de ContextBuilderService;
+- el contexto construido no se utiliza todavía;
+- no existe Prompt Builder;
+- no existe IA;
+- no existe renderizado;
+- no existe PDF;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Esperar mi aprobación antes de continuar con el siguiente Work Order.

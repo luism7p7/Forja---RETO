@@ -1,0 +1,264 @@
+# WORK ORDER 061 — Integrar HtmlRendererService en GenerateDocumentUseCase (Etapa 7 del pipeline)
+
+## Objetivo
+
+Implementar exclusivamente la séptima etapa del pipeline de generación de documentos.
+
+Esta Work Order únicamente permitirá invocar HtmlRendererService utilizando el contenido formateado por OutputFormatterService.
+
+NO implementar ninguna otra etapa del pipeline.
+
+NO generar PDF.
+
+NO persistir cambios.
+
+NO modificar estado del documento.
+
+NO registrar GenerationLog.
+
+---
+
+## Alcance permitido
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+---
+
+## Implementación
+
+Mantener íntegramente toda la lógica implementada en:
+
+- WO-055
+- WO-056
+- WO-057
+- WO-058
+- WO-059
+- WO-060
+
+El flujo deberá quedar exactamente así:
+
+1.
+
+Recuperar el Documento.
+
+2.
+
+Construir el Contexto.
+
+3.
+
+Construir el Prompt.
+
+4.
+
+Generar contenido mediante AIGatewayService.
+
+5.
+
+Validar la respuesta mediante ResponseValidatorService.
+
+6.
+
+Formatear el contenido mediante OutputFormatterService.
+
+7.
+
+Invocar exactamente:
+
+const renderedHtml =
+    this.htmlRendererService.render(
+        formattedOutput.content,
+    );
+
+Si la firma real de HtmlRendererService.render() difiere del ejemplo anterior, ADAPTAR LA LLAMADA AL TIPO REAL EXISTENTE, sin modificar HtmlRendererService y sin utilizar casts.
+
+8.
+
+Neutralizar inmediatamente el resultado:
+
+void renderedHtml;
+
+9.
+
+No utilizar el resultado.
+
+10.
+
+No invocar ningún otro servicio.
+
+11.
+
+Retornar exactamente:
+
+return Result.ok({
+    document,
+});
+
+---
+
+## Dependencias que deben permanecer completamente sin uso
+
+- PdfGeneratorService
+
+Eliminar únicamente:
+
+void this.htmlRendererService;
+
+Mantener intacto el void restante del constructor.
+
+---
+
+## No modificar
+
+- GenerateDocumentRequest
+- GenerateDocumentResponse
+- Constructor
+- Firma de execute()
+
+- ContextBuilderService
+- PromptBuilderService
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+---
+
+## Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/application/document
+
+Luego:
+
+npx prettier --check src/application/document
+
+---
+
+## Smoke Test
+
+Crear un archivo temporal.
+
+Utilizar:
+
+- DocumentRepository en memoria.
+- ContextBuilderService real.
+- PromptBuilderService real.
+- AIGatewayService real.
+- ResponseValidatorService real.
+- OutputFormatterService real.
+- HtmlRendererService real.
+- PdfGeneratorService como stub existente.
+
+Verificar exactamente:
+
+### Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+ContextBuilderService.build no es invocado.
+
+↓
+
+PromptBuilderService.build no es invocado.
+
+↓
+
+AIGatewayService.generate no es invocado.
+
+↓
+
+ResponseValidatorService.validate no es invocado.
+
+↓
+
+OutputFormatterService.format no es invocado.
+
+↓
+
+HtmlRendererService.render no es invocado.
+
+---
+
+### Escenario 2
+
+Documento existente
+
+↓
+
+ContextBuilderService.build es invocado exactamente una vez.
+
+↓
+
+PromptBuilderService.build es invocado exactamente una vez.
+
+↓
+
+AIGatewayService.generate es invocado exactamente una vez.
+
+↓
+
+ResponseValidatorService.validate es invocado exactamente una vez.
+
+↓
+
+OutputFormatterService.format es invocado exactamente una vez.
+
+↓
+
+HtmlRendererService.render es invocado exactamente una vez.
+
+↓
+
+Result.ok({
+    document
+})
+
+PdfGeneratorService no debe ser invocado.
+
+Eliminar inmediatamente el archivo temporal.
+
+---
+
+## Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se agregó la invocación de HtmlRendererService;
+- el resultado continúa neutralizado mediante void renderedHtml;
+- no existe generación de PDF;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

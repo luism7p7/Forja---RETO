@@ -1,0 +1,64 @@
+WO-014 — DTOs del módulo Cliente
+
+Objetivo
+
+Construir los DTOs del módulo Cliente para la capa de presentación, manteniendo la separación entre la API y el dominio.
+
+Alcance
+
+Crear la estructura:
+
+backend/src/presentation/client/dto/
+
+Implementar únicamente:
+
+- CreateClientDto
+- UpdateClientDto
+- ClientResponseDto
+
+Los DTO deben:
+
+- Utilizar class-validator.
+- Utilizar class-transformer cuando sea necesario.
+- Documentarse con @ApiProperty de @nestjs/swagger.
+- Reflejar únicamente el contrato de la API, no la estructura interna del dominio.
+
+CreateClientDto deberá validar:
+
+- name (obligatorio)
+- email (obligatorio)
+- phone (obligatorio)
+- company (opcional)
+- address (opcional)
+- taxId (opcional)
+
+UpdateClientDto deberá permitir actualización parcial utilizando PartialType de @nestjs/swagger.
+
+ClientResponseDto representará la respuesta pública del Cliente.
+
+No crear todavía:
+
+- Controller
+- Servicios Nest
+- Casos de uso nuevos
+- Reglas de negocio
+- Repositorios
+
+No modificar:
+
+- Dominio
+- Prisma
+- Docker
+- PostgreSQL
+- Swagger global
+- Configuración existente
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de nest build.
+4. Confirmación de que no existe lógica de negocio.
+5. Esperar aprobación.

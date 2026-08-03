@@ -1,0 +1,248 @@
+# WORK ORDER 059 — Integrar ResponseValidatorService en GenerateDocumentUseCase (Etapa 5 del pipeline)
+
+## Objetivo
+
+Implementar exclusivamente la quinta etapa del pipeline de generación de documentos.
+
+Esta Work Order únicamente permitirá invocar `ResponseValidatorService` utilizando el contenido generado por `AIGatewayService`.
+
+NO implementar ninguna otra etapa del pipeline.
+
+NO formatear contenido.
+
+NO renderizar HTML.
+
+NO generar PDF.
+
+NO persistir cambios.
+
+NO modificar estado del documento.
+
+NO registrar GenerationLog.
+
+---
+
+## Alcance permitido
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+---
+
+## Implementación
+
+Mantener íntegramente toda la lógica implementada en:
+
+- WO-055
+- WO-056
+- WO-057
+- WO-058
+
+El flujo deberá quedar exactamente así:
+
+1.
+
+Recuperar el Documento.
+
+2.
+
+Construir el Contexto.
+
+3.
+
+Construir el Prompt.
+
+4.
+
+Generar contenido mediante AI Gateway.
+
+5.
+
+Invocar exactamente:
+
+const validation =
+    this.responseValidatorService.validate(
+        generatedContent.content,
+    );
+
+Si la firma real de `ResponseValidatorService.validate()` difiere del ejemplo anterior, ADAPTAR LA LLAMADA AL TIPO REAL EXISTENTE, sin modificar `ResponseValidatorService` y sin utilizar casts.
+
+6.
+
+Neutralizar inmediatamente el resultado:
+
+void validation;
+
+7.
+
+No utilizar el resultado.
+
+8.
+
+No invocar ningún otro servicio.
+
+9.
+
+Retornar exactamente:
+
+return Result.ok({
+    document,
+});
+
+---
+
+## Dependencias que deben permanecer completamente sin uso
+
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+Eliminar únicamente:
+
+void this.responseValidatorService;
+
+Mantener intactos los demás `void` del constructor.
+
+---
+
+## No modificar
+
+- GenerateDocumentRequest
+- GenerateDocumentResponse
+- Constructor
+- Firma de execute()
+
+- ContextBuilderService
+- PromptBuilderService
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+---
+
+## Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/application/document
+
+Luego:
+
+npx prettier --check src/application/document
+
+---
+
+## Smoke Test
+
+Crear un archivo temporal.
+
+Utilizar:
+
+- DocumentRepository en memoria.
+- ContextBuilderService real.
+- PromptBuilderService real.
+- AIGatewayService real.
+- ResponseValidatorService real.
+- Los demás servicios como stubs existentes.
+
+Verificar exactamente:
+
+### Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+ContextBuilderService.build no es invocado.
+
+↓
+
+PromptBuilderService.build no es invocado.
+
+↓
+
+AIGatewayService.generate no es invocado.
+
+↓
+
+ResponseValidatorService.validate no es invocado.
+
+---
+
+### Escenario 2
+
+Documento existente
+
+↓
+
+ContextBuilderService.build es invocado exactamente una vez.
+
+↓
+
+PromptBuilderService.build es invocado exactamente una vez.
+
+↓
+
+AIGatewayService.generate es invocado exactamente una vez.
+
+↓
+
+ResponseValidatorService.validate es invocado exactamente una vez.
+
+↓
+
+Result.ok({
+    document
+})
+
+No invocar:
+
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+Eliminar inmediatamente el archivo temporal.
+
+---
+
+## Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se agregó la invocación de ResponseValidatorService;
+- el resultado continúa neutralizado mediante `void validation;`;
+- no existe formateo;
+- no existe renderizado;
+- no existe PDF;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

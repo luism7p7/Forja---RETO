@@ -1,0 +1,67 @@
+WO-007 — Configuración global de validación
+
+Objetivo
+
+Configurar la validación global del backend utilizando ValidationPipe de NestJS, siguiendo la arquitectura definida en docs/11-api-design.md.
+
+Alcance
+
+1. Instalar únicamente:
+
+- class-validator
+- class-transformer
+
+2. Configurar ValidationPipe global en main.ts.
+
+Debe utilizar como mínimo:
+
+- whitelist: true
+- forbidNonWhitelisted: true
+- transform: true
+- transformOptions:
+    enableImplicitConversion: true
+
+3. No crear DTOs funcionales.
+
+4. No crear controladores.
+
+5. No crear endpoints.
+
+6. No crear entidades.
+
+7. No crear casos de uso.
+
+8. No modificar Prisma.
+
+9. No modificar Docker.
+
+10. No modificar PostgreSQL.
+
+11. No modificar Swagger.
+
+12. No modificar ConfigModule.
+
+13. Verificar que la aplicación compile correctamente.
+
+Restricciones
+
+- No crear lógica de negocio.
+- No crear autenticación.
+- No crear módulos funcionales.
+- Solo infraestructura.
+
+Criterios de aceptación
+
+- ValidationPipe configurado globalmente.
+- Build exitoso.
+- Sin cambios fuera del alcance.
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Dependencias instaladas.
+3. Archivos modificados.
+4. Resultado de nest build.
+5. Confirmación de la configuración de ValidationPipe.
+6. Confirmación de que no existe lógica de negocio.
+7. Esperar aprobación antes de continuar.

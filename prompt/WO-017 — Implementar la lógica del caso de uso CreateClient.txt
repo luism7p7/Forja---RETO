@@ -1,0 +1,46 @@
+WO-017 — Implementación del caso de uso CreateClient
+
+Objetivo
+
+Implementar completamente la lógica de negocio del caso de uso CreateClient, utilizando el dominio ya existente.
+
+Alcance
+
+Modificar únicamente:
+
+- CreateClientUseCase
+
+La implementación deberá:
+
+- Recibir el DTO/Request correspondiente.
+- Construir correctamente los Value Objects (Email, Phone, TaxId cuando aplique).
+- Crear la entidad Client mediante Client.create().
+- Persistir utilizando únicamente ClientRepository.
+- Retornar Result<Client, string>.
+
+No modificar:
+
+- Controller.
+- DTOs.
+- Prisma Repository.
+- Prisma Schema.
+- Docker.
+- Swagger.
+- Validation global.
+
+No implementar todavía:
+
+- UpdateClient.
+- DeleteClient.
+- GetClient.
+- ListClients.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos modificados.
+3. Resultado de nest build.
+4. Confirmación de que únicamente CreateClient contiene lógica de negocio.
+5. Esperar aprobación.

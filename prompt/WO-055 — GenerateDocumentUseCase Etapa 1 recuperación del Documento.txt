@@ -1,0 +1,189 @@
+WO-055 — GenerateDocumentUseCase (Etapa 1: recuperación del Documento)
+
+Objetivo
+
+Implementar exclusivamente la primera etapa de GenerateDocumentUseCase.
+
+Esta Work Order únicamente permitirá recuperar el Documento desde DocumentRepository.
+
+NO implementar ninguna otra etapa del pipeline.
+
+NO construir contexto.
+
+NO construir prompts.
+
+NO llamar IA.
+
+NO validar respuestas.
+
+NO formatear contenido.
+
+NO renderizar HTML.
+
+NO generar PDF.
+
+NO persistir cambios.
+
+NO modificar estado del documento.
+
+NO registrar GenerationLog.
+
+NO modificar ningún otro caso de uso.
+
+--------------------------------------------------
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+--------------------------------------------------
+
+Implementación
+
+Reemplazar el stub actual únicamente por la siguiente lógica:
+
+1.
+
+Construir:
+
+new UniqueEntityID(request.documentId)
+
+2.
+
+Consultar:
+
+this.documentRepository.findById(id)
+
+3.
+
+Si el documento no existe retornar exactamente:
+
+Result.fail(
+'Documento no encontrado.',
+)
+
+4.
+
+Si el documento existe:
+
+NO llamar ningún otro servicio.
+
+NO modificar el documento.
+
+NO guardar cambios.
+
+NO construir contexto.
+
+NO ejecutar ninguna otra etapa.
+
+Retornar exactamente:
+
+Result.ok({
+    document,
+})
+
+--------------------------------------------------
+
+Las siguientes dependencias deben permanecer completamente sin uso:
+
+- ContextBuilderService
+- PromptBuilderService
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+Mantener los void correspondientes para evitar warnings.
+
+--------------------------------------------------
+
+No modificar:
+
+GenerateDocumentRequest
+
+GenerateDocumentResponse
+
+Constructor
+
+Firma de execute()
+
+--------------------------------------------------
+
+Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Ejecutar:
+
+npx eslint src/application/document
+
+Ejecutar:
+
+npx prettier --check src/application/document
+
+--------------------------------------------------
+
+Smoke test
+
+Crear un archivo temporal.
+
+Utilizar un DocumentRepository en memoria.
+
+Verificar exactamente estos escenarios:
+
+Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+Escenario 2
+
+Documento existente
+
+↓
+
+Result.ok({
+document
+})
+
+No invocar ninguno de los demás servicios.
+
+Eliminar inmediatamente el archivo temporal.
+
+--------------------------------------------------
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se implementó la recuperación del Documento;
+- no existe integración con IA;
+- no existe Context Builder;
+- no existe Prompt Builder;
+- no existe renderizado;
+- no existe PDF;
+- no existe persistencia;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Esperar mi aprobación antes de continuar con el siguiente Work Order.

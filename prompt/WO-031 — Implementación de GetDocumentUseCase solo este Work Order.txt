@@ -1,0 +1,59 @@
+WO-031 — Implementación de GetDocumentUseCase (solo este Work Order)
+
+Objetivo:
+Implementar únicamente la lógica de negocio de GetDocumentUseCase del módulo Documento.
+
+Alcance permitido:
+- Modificar exclusivamente:
+  - backend/src/application/document/use-cases/get-document.use-case.ts
+
+No crear ni modificar ningún otro archivo.
+
+Requisitos:
+
+1. Implementar execute().
+
+2. Utilizar únicamente DocumentRepository.findById(id).
+
+3. Construir UniqueEntityID a partir del id recibido.
+
+4. Si el documento no existe:
+   - retornar Result.fail('Documento no encontrado.').
+
+5. Si existe:
+   - retornar Result.ok<GetDocumentResponse, string>({
+       document,
+     });
+
+6. No implementar:
+   - generación IA
+   - render HTML
+   - PDF
+   - exportación
+   - cambios de estado
+   - cálculos financieros
+   - validaciones adicionales
+   - consultas a Cliente, Catálogo o Plantillas
+
+7. Mantener exactamente las interfaces Request y Response existentes.
+
+8. No modificar:
+   - Domain
+   - Repository
+   - Prisma
+   - DTOs
+   - Controllers
+   - Modules
+   - schema.prisma
+   - migraciones
+   - otros casos de uso
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivo modificado.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado de un smoke test.
+6. Confirmación explícita de que ningún otro archivo fue modificado.
+7. Esperar aprobación antes del siguiente Work Order.

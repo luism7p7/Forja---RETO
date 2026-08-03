@@ -1,0 +1,57 @@
+WO-015 — Controller del módulo Cliente
+
+Objetivo
+
+Implementar el Controller REST del módulo Cliente utilizando NestJS, conectándolo con los casos de uso ya existentes.
+
+Alcance
+
+Crear:
+
+backend/src/presentation/client/client.controller.ts
+
+El Controller deberá exponer los endpoints:
+
+- POST /clients
+- GET /clients
+- GET /clients/:id
+- PATCH /clients/:id
+- DELETE /clients/:id
+
+Cada endpoint deberá:
+
+- Utilizar los DTO correspondientes.
+- Estar documentado con Swagger (@ApiTags, @ApiOperation, @ApiResponse).
+- Invocar únicamente el caso de uso correspondiente.
+- No contener lógica de negocio.
+- No acceder directamente a Prisma.
+- No crear objetos del dominio manualmente.
+
+No crear todavía:
+
+- Module Nest del Cliente.
+- Providers.
+- Wiring de dependencias.
+- Autenticación.
+- Guards.
+- Interceptors.
+
+Si algún caso de uso aún devuelve "no implementado", el Controller puede devolver ese resultado sin implementar lógica adicional. El objetivo de esta WO es únicamente construir la capa REST.
+
+No modificar:
+
+- Dominio.
+- Prisma.
+- Docker.
+- PostgreSQL.
+- Configuración global.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de nest build.
+4. Confirmación de que el Controller no contiene lógica de negocio.
+5. Esperar aprobación.

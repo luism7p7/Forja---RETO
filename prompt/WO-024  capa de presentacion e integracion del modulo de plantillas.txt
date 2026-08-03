@@ -1,0 +1,81 @@
+WO-024 — Capa de Presentación e Integración del módulo Plantillas
+
+Objetivo
+
+Completar la capa de Presentación y la integración del módulo Plantillas siguiendo exactamente el patrón implementado en Cliente y Catálogo.
+
+Alcance
+
+Presentation
+
+Crear:
+
+backend/src/presentation/template/
+
+Implementar:
+
+- CreateTemplateDto
+- UpdateTemplateDto
+- TemplateResponseDto
+- index.ts
+- TemplateController
+
+Los DTO deberán:
+
+- Utilizar class-validator.
+- Utilizar @ApiProperty y @ApiPropertyOptional.
+- Representar únicamente el contrato HTTP.
+
+TemplateController deberá exponer:
+
+- POST /templates
+- GET /templates
+- GET /templates/:id
+- PATCH /templates/:id
+- DELETE /templates/:id
+
+El Controller:
+
+- Solo podrá invocar los casos de uso.
+- No contendrá lógica de negocio.
+- No accederá a Prisma.
+- Estará completamente documentado con Swagger.
+- Traducirá Result.isFailure a BadRequestException exactamente igual que Cliente y Catálogo.
+
+Integración
+
+Crear:
+
+backend/src/presentation/template/template.module.ts
+
+Registrar:
+
+- TemplateController.
+- PrismaTemplateRepository.
+- PrismaService.
+- Los cinco casos de uso.
+- El token TEMPLATE_REPOSITORY mediante Symbol, siguiendo exactamente el patrón existente.
+
+Importar TemplateModule en AppModule.
+
+No implementar todavía:
+
+- La lógica real de los casos de uso.
+
+No modificar:
+
+- Cliente.
+- Catálogo.
+- Swagger global.
+- Docker.
+- Configuración existente.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de nest build.
+4. Confirmación de que el Controller no contiene lógica de negocio.
+5. Esperar aprobación.

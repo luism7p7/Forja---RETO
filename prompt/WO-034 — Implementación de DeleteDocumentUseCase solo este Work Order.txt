@@ -1,0 +1,76 @@
+WO-034 — Implementación de DeleteDocumentUseCase (solo este Work Order)
+
+Objetivo:
+Implementar únicamente la lógica de negocio de DeleteDocumentUseCase del módulo Documento.
+
+Alcance permitido:
+- Modificar exclusivamente:
+  - backend/src/application/document/use-cases/delete-document.use-case.ts
+
+No crear ni modificar ningún otro archivo.
+
+Requisitos:
+
+1. Implementar execute().
+
+2. Construir un UniqueEntityID a partir de request.id.
+
+3. Buscar el documento mediante:
+
+   this.documentRepository.findById(id)
+
+4. Si el documento no existe:
+
+   retornar
+
+   Result.fail('Documento no encontrado.')
+
+5. Si existe:
+
+   invocar únicamente
+
+   this.documentRepository.delete(id)
+
+6. Retornar:
+
+   Result.ok<void, string>(undefined)
+
+7. No implementar:
+
+   - soft delete
+   - validaciones de estado
+   - auditoría
+   - eventos de dominio
+   - cascadas manuales
+   - generación IA
+   - render HTML
+   - PDF
+   - exportación
+   - cambios de estado
+   - consultas a Cliente
+   - consultas a Catálogo
+   - consultas a Plantillas
+
+8. No modificar:
+
+   - Domain
+   - Repository
+   - Prisma
+   - DTOs
+   - Controllers
+   - Modules
+   - schema.prisma
+   - migraciones
+   - otros casos de uso
+
+9. Mantener exactamente la interfaz existente.
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivo modificado.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado de un smoke test.
+6. Confirmación explícita de que ningún otro archivo fue modificado.
+7. Esperar aprobación antes de continuar con el siguiente Work Order.

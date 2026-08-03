@@ -1,0 +1,109 @@
+WO-070 — Integración real del AIGatewayService con el Proxy de Claude
+
+Objetivo
+
+Reemplazar exclusivamente la implementación stub de AIGatewayService por una integración HTTP real contra el Proxy de Claude utilizado por el proyecto.
+
+No modificar:
+
+- ContextBuilderService.
+- PromptBuilderService.
+- ResponseValidatorService.
+- OutputFormatterService.
+- HtmlRendererService.
+- PdfGeneratorService.
+- GenerateDocumentUseCase.
+- Controllers.
+- DTOs.
+- Domain.
+- Prisma.
+- Repositories.
+- Prompt Registry.
+- Endpoints.
+
+La implementación debe mantenerse encapsulada únicamente dentro de:
+
+backend/src/infrastructure/ai/
+
+Requisitos
+
+La URL del Proxy y la API Key deben obtenerse desde variables de entorno existentes del proyecto (ConfigModule). No hardcodear valores.
+
+El método:
+
+generate(prompt: BuiltPrompt)
+
+debe dejar de retornar un contenido vacío y realizar una petición HTTP real al Proxy.
+
+Construir el payload utilizando:
+
+- prompt.system
+- prompt.user
+
+Mapear la respuesta del Proxy al tipo:
+
+GeneratedContent {
+    content: string;
+}
+
+No modificar la interfaz pública del servicio.
+
+Implementar manejo de errores:
+
+- Error de red.
+- Timeout.
+- HTTP distinto de 2xx.
+- Respuesta inválida del Proxy.
+- content vacío.
+
+En esos casos lanzar una excepción con un mensaje claro y consistente con el estilo del proyecto.
+
+No introducir dependencias innecesarias. Utilizar el mecanismo HTTP ya definido por NestJS o el estándar existente del proyecto.
+
+No modificar ninguna otra capa.
+
+Al finalizar ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/infrastructure/ai
+
+Luego:
+
+npx prettier --check src/infrastructure/ai
+
+Todo debe quedar limpio.
+
+Smoke test
+
+Crear un archivo temporal.
+
+Verificar:
+
+- El servicio realiza una llamada HTTP real al Proxy.
+- El payload contiene correctamente system y user.
+- El contenido retornado por el Proxy llega a GeneratedContent.content.
+- Los errores HTTP son manejados correctamente.
+- Los errores de red son manejados correctamente.
+
+Eliminar inmediatamente el archivo temporal.
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa indicando que AIGatewayService quedó integrado con el Proxy de Claude sin modificar el resto del pipeline.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

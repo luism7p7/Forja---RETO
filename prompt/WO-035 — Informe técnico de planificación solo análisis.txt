@@ -1,0 +1,40 @@
+WO-035 — Informe técnico de planificación (solo análisis)
+
+Realiza únicamente un análisis técnico del estado actual del proyecto.
+
+No modifiques, crees ni elimines ningún archivo.
+No ejecutes migraciones.
+No ejecutes build.
+
+Objetivo:
+
+Con Cliente, Catálogo, Plantillas y Documento ya implementados a nivel de arquitectura y CRUD, identificar cuál debe ser el siguiente bloque de Work Orders para continuar el desarrollo de Forja AI Studio siguiendo la documentación del proyecto.
+
+Analiza especialmente:
+
+- docs/03-business-rules.md
+- docs/09-domain-model.md
+- docs/12-document-generation-pipeline.md
+
+El informe debe incluir únicamente:
+
+1. Estado actual del proyecto.
+
+2. Qué funcionalidades del negocio todavía no existen.
+
+3. Dependencias entre esas funcionalidades.
+
+4. Orden recomendado de implementación.
+
+5. Lista propuesta de los próximos Work Orders (WO-035 en adelante), indicando para cada uno:
+
+- objetivo
+- archivos que debería tocar
+- dependencias
+- alcance
+
+6. Riesgos arquitectónicos si se implementan en otro orden.
+
+No implementar absolutamente nada.
+
+Quedo a la espera del informe técnico antes de aprobar el siguiente Work Order.

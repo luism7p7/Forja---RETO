@@ -1,0 +1,190 @@
+Apruebo este Work Order.
+
+Puedes continuar con el siguiente avance.
+
+# WO-029 — Implementación de la capa Presentation e integración del módulo Documento
+
+## Objetivo
+
+Implementar únicamente la capa Presentation del módulo Documento e integrarla con NestJS, siguiendo exactamente el mismo patrón utilizado en los módulos Client, Catalog y Template.
+
+---
+
+## Alcance
+
+Crear únicamente:
+
+backend/src/presentation/document/
+
+con la siguiente estructura:
+
+presentation/document/
+├── dto/
+│   ├── create-document.dto.ts
+│   ├── update-document.dto.ts
+│   ├── document-response.dto.ts
+│   └── index.ts
+├── document.controller.ts
+└── document.module.ts
+
+Modificar únicamente:
+
+- backend/src/app.module.ts
+
+para registrar DocumentModule.
+
+---
+
+## DTOs
+
+Implementar:
+
+### CreateDocumentDto
+
+Debe representar únicamente el contrato HTTP.
+
+No debe contener lógica de negocio.
+
+Usar:
+
+- class-validator
+- @ApiProperty
+- @ApiPropertyOptional
+
+Incluir únicamente los campos necesarios para la creación inicial del documento.
+
+---
+
+### UpdateDocumentDto
+
+Debe extender:
+
+PartialType(CreateDocumentDto)
+
+igual que Client, Catalog y Template.
+
+---
+
+### DocumentResponseDto
+
+Debe representar únicamente la respuesta pública del API.
+
+No debe exponer objetos internos del dominio.
+
+---
+
+## Controller
+
+Crear:
+
+DocumentController
+
+Debe exponer:
+
+POST /documents
+
+GET /documents
+
+GET /documents/:id
+
+PATCH /documents/:id
+
+DELETE /documents/:id
+
+Debe:
+
+- inyectar los cinco casos de uso
+- traducir Result.isFailure a BadRequestException
+- mapear Document hacia DocumentResponseDto mediante un método privado toResponseDto()
+
+No debe:
+
+- crear entidades
+- crear Value Objects
+- llamar Prisma
+- contener lógica de negocio
+
+---
+
+## Module
+
+Crear:
+
+DocumentModule
+
+Debe registrar:
+
+- DocumentController
+- PrismaService
+- PrismaDocumentRepository
+- token DOCUMENT_REPOSITORY (Symbol)
+- los cinco casos de uso mediante useFactory
+
+Replicar exactamente el patrón usado por ClientModule, CatalogModule y TemplateModule.
+
+---
+
+## AppModule
+
+Registrar únicamente:
+
+DocumentModule
+
+junto a los demás módulos.
+
+No modificar nada más.
+
+---
+
+## Restricciones
+
+No implementar:
+
+- lógica de negocio
+- IA
+- PDF
+- autenticación
+- guards
+- interceptors
+- middleware
+
+No modificar:
+
+- Client
+- Catalog
+- Template
+- Document (dominio)
+- casos de uso
+- Prisma
+
+---
+
+## Calidad
+
+Debe compilar correctamente con:
+
+- nest build
+- eslint
+- prettier
+
+sin warnings ni errores.
+
+Realizar un smoke test verificando:
+
+- registro de rutas
+- resolución del grafo de DI
+- validación de DTOs
+- que los cinco endpoints llegan al caso de uso correspondiente (que aún devolverá "no está implementado todavía").
+
+---
+
+## Entregable esperado
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de nest build.
+4. Confirmación de ausencia de lógica de negocio en el Controller.
+5. Resultado del smoke test.
+6. Esperar mi aprobación antes de continuar.

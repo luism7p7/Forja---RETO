@@ -1,0 +1,150 @@
+# WO-028 — Implementación de la capa Infrastructure del módulo Documento
+
+## Objetivo
+
+Implementar únicamente la infraestructura de persistencia del módulo Documento, siguiendo exactamente el mismo patrón utilizado en Client, Catalog y Template.
+
+---
+
+## Alcance
+
+Crear únicamente:
+
+backend/src/infrastructure/persistence/prisma/document/
+
+con los siguientes archivos:
+
+- document.mapper.ts
+- prisma-document.repository.ts
+- index.ts
+
+Modificar únicamente:
+
+backend/prisma/schema.prisma
+
+agregando exclusivamente los modelos necesarios para persistir el agregado Documento.
+
+Generar la migración correspondiente mediante Prisma.
+
+---
+
+## Requisitos
+
+### DocumentMapper
+
+Debe ser una clase estática.
+
+Debe implementar:
+
+- toDomain(...)
+- toPersistence(...)
+
+Debe convertir correctamente entre:
+
+- modelos Prisma
+- agregado Document
+- entidad interna DocumentItem
+- Value Objects Money
+- UniqueEntityID
+
+No debe contener lógica de negocio.
+
+Solo transformación de datos.
+
+---
+
+### PrismaDocumentRepository
+
+Debe implementar DocumentRepository.
+
+Debe usar PrismaService.
+
+Debe implementar únicamente:
+
+- findById()
+- findAll()
+- save()
+- delete()
+
+No agregar consultas adicionales.
+
+No agregar filtros.
+
+No agregar paginación.
+
+Debe seguir exactamente el mismo estilo usado en:
+
+- PrismaClientRepository
+- PrismaCatalogRepository
+- PrismaTemplateRepository
+
+---
+
+## Prisma
+
+Agregar únicamente los modelos necesarios para Documento.
+
+Modelar correctamente la relación entre:
+
+Document
+DocumentItem
+
+utilizando las capacidades propias de Prisma.
+
+No agregar ningún otro modelo fuera de los necesarios para persistir Documento.
+
+Generar:
+
+- migración
+- Prisma Client
+
+---
+
+## Restricciones
+
+No crear:
+
+- DTOs
+- Controllers
+- Modules
+- Casos de uso nuevos
+- lógica de negocio
+- autenticación
+- IA
+- PDF
+
+No modificar:
+
+- Client
+- Catalog
+- Template
+
+No modificar la lógica existente del agregado Document.
+
+---
+
+## Calidad
+
+Debe compilar correctamente con:
+
+- prisma generate
+- prisma migrate dev
+- nest build
+- eslint
+- prettier
+
+sin warnings ni errores.
+
+---
+
+## Entregable esperado
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de prisma migrate dev.
+4. Resultado de prisma generate.
+5. Resultado de nest build.
+6. Confirmación de que no existe API del módulo Documento.
+7. Esperar mi aprobación antes de continuar.

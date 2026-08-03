@@ -1,0 +1,93 @@
+WO-042 — Validar existencia del Cliente antes de crear un Documento
+
+Objetivo
+
+Implementar únicamente la validación de existencia del Cliente dentro de CreateDocumentUseCase.
+
+No implementar todavía la validación de Plantilla.
+
+No modificar ningún otro caso de uso.
+
+No modificar Domain.
+
+No modificar Prisma.
+
+Alcance
+
+Modificar únicamente:
+
+- backend/src/application/document/use-cases/create-document.use-case.ts
+- backend/src/presentation/document/document.module.ts (solo si es estrictamente necesario para inyectar CLIENT_REPOSITORY en el provider existente)
+
+Implementación
+
+1. Inyectar ClientRepository en el constructor de CreateDocumentUseCase además de DocumentRepository.
+
+2. Antes de invocar Document.create(...):
+
+- construir UniqueEntityID con request.clientId
+- ejecutar:
+
+clientRepository.findById(clientId)
+
+3. Si el cliente no existe:
+
+retornar exactamente:
+
+Result.fail('Cliente no encontrado.')
+
+4. Si existe:
+
+continuar exactamente con el flujo actual:
+
+- Document.create(...)
+- documentRepository.save(...)
+- Result.ok(...)
+
+No modificar ninguna otra parte del caso de uso.
+
+No cambiar mensajes existentes.
+
+No agregar nuevas validaciones.
+
+No validar Plantilla.
+
+No consultar Catálogo.
+
+No modificar DocumentModule salvo el provider existente de CreateDocumentUseCase para inyectar CLIENT_REPOSITORY si fuera necesario.
+
+Restricciones
+
+No modificar:
+
+- Domain
+- Infrastructure
+- Prisma
+- DTOs
+- Controllers
+- Otros Use Cases
+- ClientModule
+- CatalogModule
+- TemplateModule
+- AppModule
+
+No crear archivos nuevos.
+
+No cambiar interfaces públicas.
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos modificados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado de un smoke test verificando:
+
+- Cliente inexistente → Result.fail("Cliente no encontrado.")
+- Cliente existente → creación exitosa del documento.
+
+6. Confirmación de que únicamente se implementó la validación del Cliente y que la validación de Plantilla queda pendiente para la siguiente Work Order.
+
+Esperar aprobación antes de continuar.

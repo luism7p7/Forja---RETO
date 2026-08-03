@@ -1,0 +1,49 @@
+WO-016 — Integración del módulo Cliente (Nest Module)
+
+Objetivo
+
+Integrar todas las piezas del módulo Cliente mediante un módulo de NestJS, respetando Clean Architecture y la inversión de dependencias.
+
+Alcance
+
+Crear:
+
+backend/src/presentation/client/client.module.ts
+
+El módulo deberá:
+
+- Registrar ClientController.
+- Registrar PrismaClientRepository como implementación de ClientRepository.
+- Registrar PrismaService.
+- Registrar los cinco casos de uso.
+- Resolver las dependencias mediante providers.
+- Exportar únicamente lo que sea necesario.
+
+Importar el módulo Cliente en AppModule para que la aplicación pueda levantar correctamente.
+
+No modificar:
+
+- Dominio.
+- DTOs.
+- Casos de uso.
+- Docker.
+- PostgreSQL.
+- Swagger global.
+
+No crear:
+
+- Autenticación.
+- Guards.
+- Interceptors.
+- Middleware.
+- Nuevos endpoints.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de nest build.
+4. Confirmación de que el módulo respeta Clean Architecture.
+5. Esperar aprobación.

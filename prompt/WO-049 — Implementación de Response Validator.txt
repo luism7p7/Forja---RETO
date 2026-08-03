@@ -1,0 +1,121 @@
+WO-049 — Implementación de Response Validator (estructura base)
+
+Objetivo
+
+Implementar exclusivamente la estructura base del Response Validator.
+
+El Response Validator será el componente responsable de validar la respuesta generada por la IA antes de que sea utilizada por el resto del pipeline.
+
+Su único propósito en este Work Order es definir la interfaz pública del componente.
+
+No implementar validaciones reales.
+
+No implementar reglas de negocio.
+
+No implementar parsing.
+
+No implementar sanitización.
+
+No implementar formateo.
+
+No implementar integración con Claude.
+
+No implementar integración con AI Gateway.
+
+No modificar PromptBuilderService.
+
+No modificar ContextBuilderService.
+
+No modificar AIGatewayService.
+
+No modificar ningún caso de uso existente.
+
+No crear endpoints.
+
+No modificar Controllers.
+
+No modificar Modules.
+
+No modificar DTOs.
+
+No modificar Domain.
+
+No modificar Infrastructure existente.
+
+No modificar Prisma.
+
+No modificar schema.prisma.
+
+No crear migraciones.
+
+No agregar dependencias.
+
+No modificar AppModule.
+
+Únicamente crear:
+
+backend/src/application/ai/response-validator.service.ts
+
+y exportarlo desde:
+
+backend/src/application/ai/index.ts
+
+La clase deberá ser TypeScript pura.
+
+Sin decoradores.
+
+Sin dependencias de NestJS.
+
+Sin dependencias de Infrastructure.
+
+Sin dependencias HTTP.
+
+Debe exponer únicamente un método público:
+
+validate(...)
+
+Este método deberá definir la interfaz pública del componente.
+
+Por ahora deberá devolver siempre una estructura mínima tipada indicando que el contenido es válido, sin realizar ninguna validación real.
+
+No debe lanzar excepciones.
+
+No debe consultar archivos.
+
+No debe consultar Prompt Registry.
+
+No debe consultar repositorios.
+
+No debe conocer Document.
+
+No debe conocer Client.
+
+No debe conocer Template.
+
+No debe conocer Catalog.
+
+No debe conocer Prisma.
+
+No debe leer variables de entorno.
+
+No debe consumir IA.
+
+Mantener exactamente el mismo estilo utilizado en:
+
+- ContextBuilderService
+- PromptBuilderService
+- AIGatewayService
+
+Al finalizar:
+
+- ejecutar nest build
+- ejecutar eslint
+- ejecutar prettier --check
+- realizar un smoke test temporal verificando únicamente que:
+  - el servicio puede instanciarse
+  - validate() retorna la estructura mínima esperada
+  - el archivo temporal sea eliminado al finalizar
+
+Entregar únicamente el resumen técnico habitual.
+
+Esperar mi aprobación antes de continuar con el siguiente Work Order.

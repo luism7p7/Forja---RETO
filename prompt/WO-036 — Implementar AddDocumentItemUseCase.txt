@@ -1,0 +1,97 @@
+WO-036 — Implementar AddDocumentItemUseCase
+
+Objetivo
+
+Implementar únicamente la lógica de negocio de AddDocumentItemUseCase, reutilizando el comportamiento ya existente del agregado Document.
+
+Alcance
+
+Modificar exclusivamente:
+
+- backend/src/application/document/use-cases/add-document-item.use-case.ts
+
+Si el archivo no existe, créalo.
+
+No modificar ningún otro archivo.
+
+No modificar:
+
+- Domain
+- Document
+- DocumentItem
+- Prisma
+- schema.prisma
+- migraciones
+- Controllers
+- DTOs
+- Modules
+- AppModule
+- Infrastructure
+- otros casos de uso
+
+Implementación
+
+El caso de uso debe:
+
+1. Recibir:
+   - documentId
+   - catalogItemId
+   - description
+   - unitPrice
+   - quantity
+
+2. Buscar el documento mediante:
+
+documentRepository.findById(...)
+
+3. Si no existe:
+
+Result.fail('Documento no encontrado.')
+
+4. Si existe:
+
+Invocar exclusivamente:
+
+document.addItem(...)
+
+No reimplementar ninguna regla de negocio.
+
+5. Si addItem falla:
+
+propagar exactamente el Result.fail del dominio.
+
+6. Si addItem tiene éxito:
+
+persistir mediante:
+
+documentRepository.save(document)
+
+7. retornar:
+
+Result.ok({ document })
+
+Restricciones
+
+No consultar Catálogo.
+
+No validar Cliente.
+
+No calcular impuestos.
+
+No modificar totales manualmente.
+
+No crear lógica financiera.
+
+Toda la lógica debe permanecer en el agregado Document.
+
+Entregables
+
+Al finalizar entrega únicamente:
+
+1. Resumen técnico.
+2. Archivo creado/modificado.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado del smoke test.
+6. Confirmación de que no se modificó ningún otro archivo.
+7. Esperar aprobación antes del siguiente Work Order.

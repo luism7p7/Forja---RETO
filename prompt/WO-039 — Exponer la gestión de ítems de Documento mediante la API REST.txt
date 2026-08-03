@@ -1,0 +1,117 @@
+WO-039 — Exponer la gestión de ítems de Documento mediante la API REST
+
+Objetivo
+
+Exponer los tres casos de uso ya implementados:
+
+- AddDocumentItemUseCase
+- RemoveDocumentItemUseCase
+- UpdateDocumentItemQuantityUseCase
+
+sin modificar su lógica interna.
+
+Alcance
+
+Modificar únicamente:
+
+- backend/src/presentation/document/document.controller.ts
+- backend/src/presentation/document/document.module.ts
+
+Crear únicamente:
+
+- backend/src/presentation/document/dto/add-document-item.dto.ts
+- backend/src/presentation/document/dto/update-document-item-quantity.dto.ts
+
+No modificar:
+
+- Domain
+- Application (casos de uso)
+- Infrastructure
+- Prisma
+- schema.prisma
+- migraciones
+- AppModule
+- otros módulos (Client, Catalog, Template)
+
+Implementación
+
+Agregar los siguientes endpoints:
+
+POST /documents/:id/items
+
+Body:
+
+{
+  "catalogItemId": "...",
+  "description": "...",
+  "unitPrice": 100,
+  "quantity": 2
+}
+
+Debe invocar exclusivamente:
+
+AddDocumentItemUseCase.execute(...)
+
+---
+
+PATCH /documents/:documentId/items/:itemId
+
+Body:
+
+{
+  "quantity": 5
+}
+
+Debe invocar exclusivamente:
+
+UpdateDocumentItemQuantityUseCase.execute(...)
+
+---
+
+DELETE /documents/:documentId/items/:itemId
+
+Debe invocar exclusivamente:
+
+RemoveDocumentItemUseCase.execute(...)
+
+---
+
+Seguir exactamente el patrón existente del proyecto:
+
+- DTOs con class-validator
+- Swagger
+- Result.isFailure → BadRequestException
+- Mapping Document → DocumentResponseDto mediante toResponseDto()
+- Sin lógica de negocio en el controller
+
+DocumentModule
+
+Registrar únicamente los tres nuevos casos de uso mediante useFactory siguiendo exactamente el patrón existente del módulo Document.
+
+Restricciones
+
+No implementar lógica de negocio.
+
+No consultar Catálogo.
+
+No consultar Cliente.
+
+No recalcular totales.
+
+No modificar el dominio.
+
+No modificar los casos de uso.
+
+Todo debe delegarse a Application.
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados/modificados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado del smoke test de los tres endpoints.
+6. Confirmación de que no se modificó ningún otro archivo.
+7. Quedar a la espera de aprobación antes del siguiente Work Order.

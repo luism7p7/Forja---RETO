@@ -1,0 +1,61 @@
+WO-010 — Shared Kernel (Value Objects reutilizables)
+
+Objetivo
+
+Construir el Shared Kernel del dominio mediante Value Objects reutilizables que podrán ser usados por todos los módulos del sistema.
+
+Alcance
+
+Crear la carpeta:
+
+backend/src/domain/shared/
+
+Implementar los siguientes Value Objects:
+
+- Email
+- Phone
+- Money
+- TaxId
+
+Cada Value Object debe:
+
+- Extender ValueObject.
+- Validar sus propias reglas utilizando Guard y Result.
+- Ser completamente inmutable.
+- Exponer únicamente los métodos necesarios.
+- Implementar un método estático create() que devuelva Result.
+
+No crear todavía:
+
+- Cliente
+- Empresa
+- Usuario
+- Documento
+- Catálogo
+- Plantillas
+
+No crear repositorios.
+
+No crear casos de uso.
+
+No crear DTO.
+
+No crear controladores.
+
+No modificar Prisma.
+
+No modificar Swagger.
+
+No modificar Docker.
+
+No modificar PostgreSQL.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado del build.
+4. Confirmación de que no existe lógica de negocio.
+5. Esperar aprobación.

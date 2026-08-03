@@ -1,0 +1,86 @@
+WO-048 — Implementación de AI Gateway (estructura base)
+
+Objetivo
+
+Implementar exclusivamente la estructura base del AI Gateway.
+
+El AI Gateway será el único componente autorizado para comunicarse con el proveedor de IA (Claude mediante Proxy), pero en esta Work Order NO debe realizar ninguna llamada HTTP ni consumir ningún endpoint.
+
+Su único propósito es definir la interfaz pública del componente.
+
+No implementar integración con Claude.
+
+No implementar Proxy.
+
+No implementar HTTP.
+
+No implementar retries.
+
+No implementar timeouts.
+
+No implementar métricas.
+
+No modificar ningún caso de uso existente.
+
+No modificar ContextBuilderService.
+
+No modificar PromptBuilderService.
+
+No crear endpoints.
+
+No modificar Controllers.
+
+No modificar DTOs.
+
+No modificar AppModule.
+
+Alcance
+
+Crear únicamente:
+
+backend/src/infrastructure/ai/ai-gateway.service.ts
+
+backend/src/infrastructure/ai/index.ts
+
+No modificar ningún otro archivo.
+
+El servicio deberá ser una clase TypeScript con un único método público, por ejemplo:
+
+generate(...)
+
+o
+
+execute(...)
+
+(según el estilo del proyecto).
+
+Debe recibir una estructura de prompt (BuiltPrompt o el tipo equivalente existente) y devolver una respuesta tipada mínima (por ejemplo GeneratedContent), con contenido vacío o placeholder.
+
+El método no debe realizar llamadas HTTP ni leer variables de entorno.
+
+Debe dejar únicamente definida la interfaz pública para futuras WOs.
+
+Restricciones
+
+- No usar fetch.
+- No usar axios.
+- No usar HttpModule.
+- No usar ConfigService.
+- No leer variables de entorno.
+- No integrar Claude.
+- No integrar Proxy.
+- No modificar ningún archivo existente fuera de infrastructure/ai/index.ts.
+- No crear módulos de NestJS.
+- No usar decoradores.
+- Debe ser una clase TypeScript pura.
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados/modificados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Confirmación de que AIGatewayService todavía no realiza llamadas HTTP, no consume Claude, no usa Proxy, no usa ConfigService y no lee variables de entorno.
+6. Esperar aprobación antes del siguiente Work Order.

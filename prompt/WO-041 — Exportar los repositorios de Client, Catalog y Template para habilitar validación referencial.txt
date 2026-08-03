@@ -1,0 +1,87 @@
+WO-041 — Exportar los repositorios de Client, Catalog y Template para habilitar validación referencial
+
+Objetivo
+
+Preparar el wiring de NestJS para que otros módulos puedan inyectar los repositorios de Client, Catalog y Template mediante sus tokens existentes.
+
+NO implementar aún ninguna validación referencial.
+
+NO modificar ningún caso de uso.
+
+NO modificar el dominio.
+
+NO modificar Prisma.
+
+Alcance
+
+Modificar únicamente:
+
+- backend/src/presentation/client/client.module.ts
+- backend/src/presentation/catalog/catalog.module.ts
+- backend/src/presentation/template/template.module.ts
+- backend/src/presentation/document/document.module.ts
+
+Implementación
+
+1. En ClientModule:
+
+Agregar al decorador @Module únicamente:
+
+exports: [CLIENT_REPOSITORY]
+
+No modificar providers.
+
+No modificar controllers.
+
+2. En CatalogModule:
+
+Agregar únicamente:
+
+exports: [CATALOG_REPOSITORY]
+
+3. En TemplateModule:
+
+Agregar únicamente:
+
+exports: [TEMPLATE_REPOSITORY]
+
+4. En DocumentModule:
+
+Agregar en imports:
+
+- ClientModule
+- CatalogModule
+- TemplateModule
+
+No registrar nuevos providers.
+
+No modificar los casos de uso existentes.
+
+No inyectar todavía los nuevos repositorios.
+
+Restricciones
+
+No modificar:
+
+- Domain
+- Application
+- Infrastructure
+- Prisma
+- DTOs
+- Controllers
+- AppModule
+
+No implementar ninguna lógica.
+
+No crear archivos nuevos.
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos modificados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Confirmación de que únicamente se preparó el wiring de NestJS y que aún no existe validación referencial.
+6. Esperar aprobación antes del siguiente Work Order.

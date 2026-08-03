@@ -1,0 +1,94 @@
+WO-043 — Validar existencia de la Plantilla antes de crear un Documento
+
+Objetivo
+
+Implementar únicamente la validación de existencia de la Plantilla dentro de CreateDocumentUseCase.
+
+La validación del Cliente ya está implementada y no debe modificarse.
+
+No implementar validación de Catálogo.
+
+No modificar ningún otro caso de uso.
+
+No modificar Domain.
+
+No modificar Prisma.
+
+Alcance
+
+Modificar únicamente:
+
+- backend/src/application/document/use-cases/create-document.use-case.ts
+- backend/src/presentation/document/document.module.ts (solo el provider de CreateDocumentUseCase para inyectar TEMPLATE_REPOSITORY)
+
+Implementación
+
+1. Inyectar TemplateRepository además de los repositorios ya existentes.
+
+2. Después de validar el Cliente y antes de invocar Document.create(...):
+
+- construir UniqueEntityID con request.templateId
+- ejecutar:
+
+templateRepository.findById(templateId)
+
+3. Si la plantilla no existe:
+
+retornar exactamente:
+
+Result.fail('Plantilla no encontrada.')
+
+4. Si existe:
+
+continuar exactamente con el flujo actual:
+
+- Document.create(...)
+- documentRepository.save(...)
+- Result.ok({ document })
+
+No modificar ninguna otra parte del caso de uso.
+
+No cambiar mensajes existentes.
+
+No agregar nuevas validaciones.
+
+No consultar Catálogo.
+
+No modificar ningún otro provider.
+
+Restricciones
+
+No modificar:
+
+- Domain
+- Infrastructure
+- Prisma
+- DTOs
+- Controllers
+- Otros Use Cases
+- ClientModule
+- CatalogModule
+- TemplateModule
+- AppModule
+
+No crear archivos nuevos.
+
+No cambiar interfaces públicas.
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos modificados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado de un smoke test verificando:
+
+- Cliente inexistente → Result.fail("Cliente no encontrado.")
+- Plantilla inexistente → Result.fail("Plantilla no encontrada.")
+- Cliente y plantilla existentes → creación exitosa.
+
+6. Confirmación de que únicamente se implementó la validación de la Plantilla y que la validación del Catálogo queda pendiente para una Work Order posterior.
+
+Esperar aprobación antes de continuar.

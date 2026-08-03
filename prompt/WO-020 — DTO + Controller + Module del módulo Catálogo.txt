@@ -1,0 +1,84 @@
+WO-020 — Capa de Presentación e Integración del módulo Catálogo
+
+Objetivo
+
+Completar el módulo Catálogo implementando la capa de presentación y su integración con NestJS, replicando exactamente el patrón utilizado en Cliente.
+
+Alcance
+
+Presentation
+
+Crear:
+
+backend/src/presentation/catalog/
+
+Implementar:
+
+- CreateCatalogDto
+- UpdateCatalogDto
+- CatalogResponseDto
+- index.ts
+- CatalogController
+
+Los DTO deberán:
+
+- Utilizar class-validator.
+- Utilizar @ApiProperty y @ApiPropertyOptional.
+- Representar únicamente el contrato HTTP.
+
+CatalogController deberá exponer:
+
+- POST /catalogs
+- GET /catalogs
+- GET /catalogs/:id
+- PATCH /catalogs/:id
+- DELETE /catalogs/:id
+
+El Controller:
+
+- Solo podrá invocar los casos de uso.
+- No contendrá lógica de negocio.
+- No accederá a Prisma.
+- Estará documentado completamente con Swagger.
+
+Integración
+
+Crear:
+
+backend/src/presentation/catalog/catalog.module.ts
+
+Registrar:
+
+- CatalogController.
+- PrismaCatalogRepository.
+- PrismaService.
+- Los cinco casos de uso.
+- El token de CatalogRepository mediante Symbol, igual que Cliente.
+
+Importar CatalogModule en AppModule.
+
+No implementar todavía:
+
+- Lógica real de CreateCatalog.
+- Update.
+- Delete.
+- Get.
+- List.
+
+No modificar:
+
+- Cliente.
+- Docker.
+- PostgreSQL.
+- Swagger global.
+- Configuración global.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de nest build.
+4. Confirmación de que el Controller no contiene lógica de negocio.
+5. Esperar aprobación.

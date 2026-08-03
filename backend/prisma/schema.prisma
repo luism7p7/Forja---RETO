@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String
+  company   String?
+  address   String?
+  taxId     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  @@map("clients")
+}
+
+model Catalog {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  price       Float
+  currency    String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+
+  @@map("catalogs")
+}
+
+model Template {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  content     String
+  version     Int      @default(1)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+
+  @@map("templates")
+}
+
+model Document {
+  id                  String         @id @default(uuid())
+  clientId            String
+  templateId          String
+  type                String
+  status              String
+  currency            String
+  subtotalAmount      Float
+  taxTotalAmount      Float
+  discountTotalAmount Float
+  totalAmount         Float
+  pdf                 Bytes?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @default(now())
+  items               DocumentItem[]
+
+  @@map("documents")
+}
+
+model DocumentItem {
+  id                String   @id @default(uuid())
+  documentId        String
+  document          Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  catalogItemId     String
+  description       String
+  quantity          Int
+  unitPriceAmount   Float
+  unitPriceCurrency String
+
+  @@map("document_items")
+}
+
+model Prompt {
+  id        String   @id @default(uuid())
+  name      String
+  version   Int      @default(1)
+  category  String
+  content   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("prompts")
+}

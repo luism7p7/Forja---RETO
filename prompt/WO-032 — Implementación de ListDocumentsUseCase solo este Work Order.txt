@@ -1,0 +1,60 @@
+WO-032 — Implementación de ListDocumentsUseCase (solo este Work Order)
+
+Objetivo:
+Implementar únicamente la lógica de negocio de ListDocumentsUseCase del módulo Documento.
+
+Alcance permitido:
+- Modificar exclusivamente:
+  - backend/src/application/document/use-cases/list-documents.use-case.ts
+
+No crear ni modificar ningún otro archivo.
+
+Requisitos:
+
+1. Implementar execute().
+
+2. Utilizar únicamente:
+   - this.documentRepository.findAll()
+
+3. Retornar:
+
+   Result.ok<ListDocumentsResponse, string>({
+     documents,
+   });
+
+4. No realizar:
+   - filtros
+   - paginación
+   - ordenamientos
+   - búsquedas
+   - consultas adicionales
+   - lógica de negocio
+   - cálculos financieros
+   - generación IA
+   - render HTML
+   - PDF
+   - exportación
+   - cambios de estado
+
+5. No modificar:
+   - Domain
+   - Repository
+   - Prisma
+   - DTOs
+   - Controllers
+   - Modules
+   - schema.prisma
+   - migraciones
+   - otros casos de uso
+
+6. Mantener exactamente las interfaces Request y Response existentes.
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivo modificado.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Resultado de un smoke test.
+6. Confirmación explícita de que ningún otro archivo fue modificado.
+7. Esperar aprobación antes del siguiente Work Order.

@@ -1,0 +1,87 @@
+WO-046 — Implementación del Context Builder
+
+Objetivo
+
+Implementar exclusivamente el Context Builder del sistema de generación de documentos.
+
+El Context Builder será un servicio puro cuya única responsabilidad será construir el contexto estructurado que posteriormente utilizará el Prompt Builder.
+
+No implementar todavía llamadas a IA.
+
+No implementar Prompt Builder.
+
+No implementar Claude.
+
+No implementar HTML.
+
+No implementar PDF.
+
+No modificar ningún caso de uso existente.
+
+No crear endpoints.
+
+No modificar Controllers.
+
+No modificar DTOs.
+
+No modificar AppModule.
+
+Alcance
+
+Crear únicamente:
+
+backend/src/application/ai/
+
+con los archivos mínimos necesarios para el Context Builder.
+
+Implementar:
+
+- context-builder.service.ts
+- index.ts
+
+El ContextBuilder deberá exponer un único método público, por ejemplo:
+
+build(...)
+
+o
+
+buildContext(...)
+
+(según el estilo del proyecto).
+
+En esta Work Order el método puede devolver únicamente una estructura vacía o un objeto tipado mínimo; todavía no debe consultar repositorios ni ensamblar datos reales.
+
+El objetivo de esta WO es construir únicamente el componente y dejar definida su interfaz pública.
+
+No debe existir ninguna lógica de negocio.
+
+No debe existir ninguna integración con PromptRegistry.
+
+No debe existir ninguna integración con Claude.
+
+No debe existir ninguna dependencia de Infrastructure.
+
+No crear módulos de NestJS.
+
+No usar decoradores.
+
+Debe ser una clase TypeScript pura, siguiendo el estilo utilizado por los servicios de Application.
+
+Restricciones
+
+No modificar ningún archivo existente.
+
+Crear únicamente los archivos nuevos dentro de:
+
+backend/src/application/ai/
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Confirmación de que el Context Builder todavía no consulta repositorios, no genera prompts y no llama a IA.
+6. Esperar aprobación antes del siguiente Work Order.

@@ -1,0 +1,126 @@
+WO-068 — Persistir el PDF generado en GenerateDocumentUseCase
+
+Objetivo
+
+Implementar exclusivamente la persistencia del PDF generado dentro de GenerateDocumentUseCase.
+
+A partir de la WO-067, el agregado Document ya soporta almacenar un PDF mediante setPdf(pdf: Uint8Array) y Prisma ya puede persistir dicho campo.
+
+Esta Work Order únicamente debe utilizar esa capacidad.
+
+Después de ejecutar:
+
+const generatedPdf = this.pdfGeneratorService.generate(renderedHtml.html);
+
+el caso de uso debe:
+
+document.setPdf(generatedPdf.pdf);
+
+y posteriormente ejecutar:
+
+await this.documentRepository.save(document);
+
+No modificar el orden del pipeline.
+
+No mover ninguna llamada existente.
+
+No modificar ContextBuilderService.
+
+No modificar PromptBuilderService.
+
+No modificar AIGatewayService.
+
+No modificar ResponseValidatorService.
+
+No modificar OutputFormatterService.
+
+No modificar HtmlRendererService.
+
+No modificar PdfGeneratorService.
+
+No modificar Document.
+
+No modificar Prisma.
+
+No modificar ningún Mapper.
+
+No modificar ningún Repository.
+
+No modificar Controllers.
+
+No modificar DTOs.
+
+No modificar Modules.
+
+No modificar endpoints.
+
+El resultado final debe seguir retornando exactamente:
+
+Result.ok({
+    document,
+    pdf: generatedPdf.pdf
+});
+
+No agregar GenerationLog.
+
+No agregar estados.
+
+No agregar eventos.
+
+No agregar almacenamiento externo.
+
+No agregar Base64.
+
+No agregar Streams.
+
+No agregar archivos físicos.
+
+El PDF únicamente debe quedar almacenado dentro del agregado Document mediante setPdf() y persistido mediante documentRepository.save().
+
+Al finalizar ejecutar:
+
+npm run build
+
+Luego ejecutar:
+
+npx eslint src/application/document
+
+Luego ejecutar:
+
+npx prettier --check src/application/document
+
+Todo debe quedar completamente limpio.
+
+Smoke test
+
+Crear un archivo temporal.
+
+Verificar:
+
+- Documento inexistente → Result.fail('Documento no encontrado.')
+- Documento existente → el pipeline completo se ejecuta.
+- document.setPdf() fue invocado exactamente una vez.
+- documentRepository.save() fue invocado exactamente una vez.
+- El PDF quedó almacenado dentro del agregado.
+- El PDF recuperado desde el repositorio coincide exactamente con el generado.
+- El resultado continúa retornando { document, pdf }.
+
+Eliminar inmediatamente el archivo temporal.
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa indicando que el PDF generado ahora queda persistido dentro del Document.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

@@ -1,0 +1,72 @@
+WO-019 — Application + Persistencia del módulo Catálogo
+
+Objetivo
+
+Completar las capas de Application e Infrastructure del módulo Catálogo siguiendo exactamente el patrón implementado en el módulo Cliente.
+
+Alcance
+
+Crear:
+
+Application:
+
+backend/src/application/catalog/use-cases/
+
+Implementar:
+
+- CreateCatalogUseCase
+- UpdateCatalogUseCase
+- DeleteCatalogUseCase
+- GetCatalogUseCase
+- ListCatalogUseCase
+- index.ts
+
+Todos deben:
+
+- Depender únicamente de CatalogRepository.
+- No usar decorators.
+- Retornar Result<T, string>.
+- Mantener la misma estructura utilizada en Client.
+
+Infrastructure:
+
+backend/src/infrastructure/persistence/prisma/catalog/
+
+Implementar:
+
+- CatalogMapper
+- PrismaCatalogRepository
+- index.ts
+
+Si es estrictamente necesario:
+
+- Agregar únicamente el modelo Catalog a schema.prisma.
+- Crear la migración correspondiente.
+- Ejecutar prisma migrate dev.
+- Regenerar Prisma Client.
+
+No crear todavía:
+
+- DTOs.
+- Controller.
+- Module Nest.
+- Integración.
+- Lógica real de negocio (todos los casos de uso pueden permanecer como stubs devolviendo "no implementado todavía", igual que se hizo inicialmente con Cliente).
+
+No modificar:
+
+- Cliente.
+- Docker.
+- Swagger.
+- Configuración global.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de prisma migrate.
+4. Resultado de nest build.
+5. Confirmación de que aún no existe API para Catálogo.
+6. Esperar aprobación.

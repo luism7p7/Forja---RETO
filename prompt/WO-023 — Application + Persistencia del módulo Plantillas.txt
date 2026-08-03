@@ -1,0 +1,85 @@
+WO-023 — Application + Persistencia del módulo Plantillas
+
+Objetivo
+
+Completar las capas de Application e Infrastructure del módulo Plantillas siguiendo exactamente el patrón implementado en Cliente y Catálogo.
+
+Alcance
+
+Application
+
+Crear:
+
+backend/src/application/template/use-cases/
+
+Implementar:
+
+- CreateTemplateUseCase
+- UpdateTemplateUseCase
+- DeleteTemplateUseCase
+- GetTemplateUseCase
+- ListTemplatesUseCase
+- index.ts
+
+Todos deberán:
+
+- Depender únicamente de TemplateRepository.
+- No usar decorators de NestJS.
+- Retornar Result<T, string>.
+- Permanecer como stubs devolviendo "no implementado todavía", igual que se hizo inicialmente en Cliente y Catálogo.
+
+Infrastructure
+
+Crear:
+
+backend/src/infrastructure/persistence/prisma/template/
+
+Implementar:
+
+- TemplateMapper
+- PrismaTemplateRepository
+- index.ts
+
+Si es estrictamente necesario:
+
+- Agregar únicamente el modelo Template a prisma/schema.prisma.
+- Crear la migración correspondiente.
+- Ejecutar prisma migrate dev.
+- Regenerar Prisma Client.
+
+Modelo mínimo Template:
+
+- id
+- name
+- description
+- content
+- version
+- isActive
+- createdAt
+- updatedAt
+
+No crear todavía:
+
+- DTOs.
+- Controller.
+- Module Nest.
+- Implementación real de los casos de uso.
+
+No modificar:
+
+- Cliente.
+- Catálogo.
+- Swagger.
+- Docker.
+- Configuración global.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de prisma migrate.
+4. Resultado de nest build.
+5. Confirmación de que aún no existe API para Plantillas.
+6. Esperar aprobación.

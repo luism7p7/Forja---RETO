@@ -1,0 +1,126 @@
+WO-066 — Persistencia del PDF generado (verificación del agregado)
+
+Objetivo
+
+Implementar exclusivamente la persistencia del PDF generado dentro de GenerateDocumentUseCase, únicamente si el agregado Document ya soporta almacenar un PDF.
+
+Antes de escribir cualquier línea de código debes inspeccionar el agregado Document.
+
+Si el agregado ya posee algún método existente para almacenar un PDF (por ejemplo setPdf(), attachPdf(), updatePdf() o cualquier equivalente), utilízalo.
+
+Después de generar el PDF mediante PdfGeneratorService.generate(renderedHtml.html), debes:
+
+- almacenar el PDF usando exclusivamente el método ya existente del agregado;
+- ejecutar await this.documentRepository.save(document);
+- mantener exactamente el mismo retorno Result.ok({ document, pdf: generatedPdf.pdf }).
+
+Si el agregado NO posee actualmente ningún mecanismo para almacenar un PDF:
+
+NO crear métodos.
+
+NO crear propiedades.
+
+NO modificar Document.
+
+NO modificar Domain.
+
+NO modificar Prisma.
+
+NO implementar soluciones alternativas.
+
+Debes detener inmediatamente la implementación y reportar que el agregado todavía no soporta almacenar un PDF.
+
+No modificar ningún otro archivo.
+
+Únicamente está permitido modificar:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar:
+
+- Domain.
+- Document Entity.
+- DocumentRepository.
+- Prisma.
+- Controllers.
+- DTOs.
+- Modules.
+- Infrastructure.
+- ContextBuilderService.
+- PromptBuilderService.
+- AIGatewayService.
+- ResponseValidatorService.
+- OutputFormatterService.
+- HtmlRendererService.
+- PdfGeneratorService.
+
+No crear:
+
+- propiedades.
+- métodos.
+- eventos.
+- estados.
+- GenerationLog.
+- excepciones nuevas.
+
+No inventar comportamiento inexistente.
+
+Al finalizar ejecutar:
+
+npm run build
+
+Luego ejecutar:
+
+npx eslint src/application/document
+
+Luego ejecutar:
+
+npx prettier --check src/application/document
+
+Debe quedar completamente limpio.
+
+Smoke test
+
+Crear un archivo temporal.
+
+Escenario 1
+
+Documento inexistente.
+
+Debe retornar:
+
+Documento no encontrado.
+
+Escenario 2
+
+Documento existente.
+
+Si el agregado soporta almacenar PDF:
+
+- verificar que el pipeline completo continúa ejecutándose;
+- verificar que documentRepository.save() fue invocado exactamente una vez;
+- verificar que el resultado continúa retornando { document, pdf }.
+
+Si el agregado NO soporta almacenar PDF:
+
+- confirmar que la implementación fue detenida sin modificar el Domain.
+
+Eliminar inmediatamente el archivo temporal.
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa indicando si el agregado Document ya soportaba almacenar un PDF o si la WO fue detenida por no existir dicho mecanismo.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

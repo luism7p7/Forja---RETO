@@ -1,0 +1,46 @@
+WO-021 — Auditoría de arquitectura (solo análisis)
+
+Objetivo
+
+Revisar la arquitectura actual del backend para identificar posibles duplicaciones o patrones que puedan convertirse en componentes compartidos antes de comenzar el módulo Plantillas.
+
+Alcance
+
+No modificar absolutamente ningún archivo.
+
+Realizar únicamente un análisis de:
+
+- Cliente
+- Catálogo
+- Shared Kernel
+- Infrastructure
+- Presentation
+- Application
+
+Buscar específicamente:
+
+- Código duplicado.
+- Providers repetidos.
+- Factory Providers repetidos.
+- Tokens Symbol repetidos.
+- Mappers repetidos.
+- Métodos privados repetidos (por ejemplo toResponseDto).
+- Posibles clases base reutilizables.
+- Posibles utilidades compartidas.
+
+No proponer cambios funcionales.
+
+No crear archivos.
+
+No ejecutar comandos.
+
+No modificar código.
+
+Entregar únicamente un informe técnico indicando:
+
+1. Qué duplicaciones existen.
+2. Cuáles valdría la pena extraer.
+3. Cuáles NO conviene extraer todavía.
+4. Recomendación arquitectónica antes de comenzar el módulo Plantillas.
+
+Esperar aprobación.

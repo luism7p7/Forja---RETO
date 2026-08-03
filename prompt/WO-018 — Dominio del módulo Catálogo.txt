@@ -1,0 +1,73 @@
+WO-018 — Dominio del módulo Catálogo
+
+Objetivo
+
+Construir exclusivamente el dominio del módulo Catálogo siguiendo exactamente el mismo patrón arquitectónico utilizado en el módulo Cliente.
+
+Alcance
+
+Crear la carpeta:
+
+backend/src/domain/catalog/
+
+Implementar únicamente:
+
+- Catalog (Entidad)
+- CatalogProps (interface)
+- CatalogRepository (interface)
+
+La entidad Catalog deberá:
+
+- Extender AggregateRoot.
+- Utilizar UniqueEntityID.
+- Utilizar Result y Guard para validar invariantes.
+- Tener un método estático create().
+
+Atributos mínimos:
+
+- id
+- name
+- description
+- price (usar el Value Object Money)
+- isActive
+- createdAt
+- updatedAt
+
+Reglas mínimas:
+
+- name obligatorio y no vacío.
+- description obligatoria.
+- price obligatorio (Money).
+- isActive por defecto true.
+- createdAt y updatedAt generados automáticamente cuando no se proporcionen.
+
+CatalogRepository deberá ser únicamente una interfaz del dominio.
+
+No crear todavía:
+
+- Prisma Repository.
+- Casos de uso.
+- DTO.
+- Controller.
+- Module Nest.
+- Prisma Schema.
+- Migraciones.
+
+No modificar:
+
+- Cliente.
+- Prisma.
+- Swagger.
+- Docker.
+- PostgreSQL.
+- Configuración existente.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de nest build.
+4. Confirmación de que no existe infraestructura del módulo.
+5. Esperar aprobación.

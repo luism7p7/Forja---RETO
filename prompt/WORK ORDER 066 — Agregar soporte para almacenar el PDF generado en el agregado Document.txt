@@ -1,0 +1,113 @@
+WO-066 — Agregar soporte para almacenar el PDF generado en el agregado Document
+
+Objetivo
+
+Implementar exclusivamente el soporte del dominio para que el agregado Document pueda almacenar el PDF generado.
+
+Esta Work Order existe porque en la WO anterior se verificó que actualmente el agregado no posee ninguna propiedad ni método para almacenar un PDF.
+
+Implementar únicamente el mínimo cambio necesario.
+
+Agregar una nueva propiedad al agregado Document para almacenar el PDF generado.
+
+La propiedad debe ser:
+
+pdf: Uint8Array | null
+
+Debe inicializarse en null cuando el documento es creado.
+
+Agregar un único método público al agregado:
+
+setPdf(pdf: Uint8Array): void
+
+Este método únicamente debe asignar el PDF recibido.
+
+No debe validar contenido.
+
+No debe lanzar excepciones.
+
+No debe cambiar estados.
+
+No debe emitir eventos.
+
+No debe modificar ningún otro atributo.
+
+Actualizar únicamente las estructuras necesarias del agregado para soportar la nueva propiedad (props, create(), constructor, etc.).
+
+Actualizar únicamente el mapper de Prisma para persistir y reconstruir correctamente el campo pdf.
+
+Actualizar únicamente el schema de Prisma agregando el nuevo campo correspondiente.
+
+Generar la migración de Prisma.
+
+No modificar ningún caso de uso.
+
+No modificar Controllers.
+
+No modificar DTOs.
+
+No modificar Modules.
+
+No modificar GenerateDocumentUseCase.
+
+No modificar ningún servicio del pipeline de IA.
+
+No crear GenerationLog.
+
+No crear estados nuevos.
+
+No crear eventos.
+
+No implementar almacenamiento externo.
+
+No implementar Base64.
+
+No implementar Streams.
+
+No implementar archivos físicos.
+
+El PDF únicamente será persistido como parte del Document.
+
+Al finalizar ejecutar:
+
+npm run build
+
+Luego ejecutar:
+
+npx eslint src
+
+Luego ejecutar:
+
+npx prettier --check src
+
+Todo debe quedar completamente limpio.
+
+Smoke test
+
+Crear un archivo temporal.
+
+Verificar:
+
+- Document.create() inicializa pdf en null.
+- setPdf() almacena exactamente el Uint8Array recibido.
+- PrismaMapper conserva correctamente el campo pdf en ambos sentidos.
+- PrismaRepository guarda y recupera correctamente el PDF.
+- El archivo temporal debe eliminarse inmediatamente después.
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos creados/modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa indicando que el agregado Document ahora soporta almacenar el PDF generado.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

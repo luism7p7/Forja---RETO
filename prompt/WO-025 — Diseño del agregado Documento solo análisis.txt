@@ -1,0 +1,38 @@
+WO-025 — Diseño del agregado Documento (solo análisis)
+
+Objetivo
+
+Diseñar el agregado Documento antes de implementar cualquier código, para definir correctamente sus responsabilidades y relaciones con Cliente, Catálogo y Plantillas.
+
+Alcance
+
+No modificar absolutamente ningún archivo.
+
+No crear código.
+
+No crear entidades.
+
+No crear Prisma.
+
+No crear controladores.
+
+Realizar únicamente un análisis de dominio.
+
+El análisis deberá responder:
+
+1. ¿Qué representa un Documento dentro de Forja AI Studio?
+2. ¿Cuáles deberían ser sus atributos principales?
+3. ¿Qué información pertenece al Documento y cuál pertenece a Cliente, Catálogo o Plantilla?
+4. ¿Qué relaciones deberían existir entre los agregados?
+5. ¿Cuáles son las invariantes principales del Documento?
+6. ¿Qué estados debería tener un Documento? (por ejemplo: DRAFT, GENERATED, SENT, ARCHIVED, etc.)
+7. ¿Qué operaciones de negocio debería soportar?
+8. ¿Qué eventos de dominio podrían existir?
+9. ¿Qué debería persistirse en la base de datos y qué debería generarse dinámicamente?
+10. Proponer un modelo conceptual del agregado Documento.
+
+Entregar únicamente un informe técnico.
+
+No proponer implementación todavía.
+
+Esperar aprobación antes de crear cualquier código.

@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: forja-postgres
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - forja_postgres_data:/var/lib/postgresql/data
+    networks:
+      - forja-network
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  forja_postgres_data:
+
+networks:
+  forja-network:
+    driver: bridge

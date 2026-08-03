@@ -1,0 +1,66 @@
+WO-004 — Infraestructura Docker y PostgreSQL
+
+Objetivo
+
+Construir únicamente la infraestructura de base de datos para desarrollo utilizando Docker y PostgreSQL.
+
+Alcance
+
+1. Crear docker-compose.yml en la raíz del proyecto.
+
+2. Configurar un servicio PostgreSQL utilizando la imagen oficial:
+
+postgres:16
+
+3. Configurar un volumen persistente para conservar los datos entre reinicios.
+
+4. Configurar una red dedicada para el proyecto.
+
+5. Configurar un healthcheck para verificar que PostgreSQL esté listo antes de aceptar conexiones.
+
+6. Utilizar variables de entorno provenientes del archivo backend/.env.
+
+7. Crear backend/.env tomando como base backend/.env.example.
+
+8. Configurar las siguientes variables:
+
+POSTGRES_USER
+POSTGRES_PASSWORD
+POSTGRES_DB
+POSTGRES_PORT
+DATABASE_URL
+
+9. Verificar que:
+
+- docker compose up -d inicia correctamente.
+- PostgreSQL queda accesible.
+- El healthcheck termina en estado healthy.
+
+Restricciones
+
+- No instalar Prisma.
+- No crear modelos.
+- No crear migraciones.
+- No crear tablas.
+- No conectar todavía el backend a PostgreSQL.
+- No instalar ninguna dependencia adicional.
+- No modificar la arquitectura existente.
+- No crear código de negocio.
+
+Criterios de aceptación
+
+- docker compose up -d ejecuta correctamente.
+- El contenedor PostgreSQL queda en estado healthy.
+- El volumen persistente queda configurado.
+- La red Docker queda creada.
+- No existen cambios fuera del alcance.
+
+Al finalizar entrega únicamente:
+
+1. Resumen técnico.
+2. Archivos creados o modificados.
+3. Resultado de docker compose up -d.
+4. Estado del contenedor (healthy).
+5. Confirmación de que no se realizaron cambios fuera del alcance.
+
+No continúes a la siguiente WO. Espera aprobación.

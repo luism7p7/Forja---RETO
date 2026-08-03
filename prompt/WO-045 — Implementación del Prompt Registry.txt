@@ -1,0 +1,96 @@
+WO-045 — Implementación del Prompt Registry
+
+Objetivo
+
+Crear únicamente la infraestructura base del Prompt Registry, siguiendo la arquitectura definida en la documentación del proyecto.
+
+No implementar todavía llamadas a IA.
+
+No implementar generación de documentos.
+
+No modificar ningún módulo existente.
+
+Alcance
+
+Crear exclusivamente la estructura necesaria para almacenar y acceder a prompts versionados.
+
+Crear únicamente los componentes mínimos necesarios:
+
+backend/src/domain/prompt/
+backend/src/infrastructure/persistence/prisma/prompt/
+
+y el directorio:
+
+resources/prompts/
+
+Implementar:
+
+- Entidad Prompt
+- PromptRepository (interfaz)
+- PrismaPromptRepository
+- PromptMapper
+- index.ts correspondientes
+
+Crear además los archivos base de prompts vacíos:
+
+resources/prompts/
+
+- quote.system.md
+- quote.user.md
+- shared.style.md
+
+Los archivos pueden contener únicamente un marcador temporal indicando que serán completados en Work Orders posteriores.
+
+No implementar Prompt Builder.
+
+No implementar Context Builder.
+
+No implementar AI Gateway.
+
+No implementar Claude.
+
+No implementar Response Validator.
+
+No modificar Document.
+
+No modificar Client.
+
+No modificar Catalog.
+
+No modificar Template.
+
+No modificar casos de uso existentes.
+
+No crear endpoints.
+
+No modificar AppModule.
+
+No modificar Controllers.
+
+No modificar DTOs.
+
+No modificar Prisma fuera del modelo Prompt si fuese estrictamente necesario según la documentación. Si la documentación indica que la persistencia del Prompt corresponde a una WO posterior, entonces crear únicamente la estructura del dominio y dejar Prisma intacto.
+
+Restricciones
+
+Seguir exactamente el mismo patrón utilizado por Client, Catalog y Template:
+
+- Entity
+- Repository
+- Mapper
+- PrismaRepository
+
+Sin lógica de negocio.
+
+Sin integración todavía.
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados/modificados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Confirmación de que no existe aún integración con IA ni generación de documentos.
+6. Esperar aprobación antes del siguiente Work Order.

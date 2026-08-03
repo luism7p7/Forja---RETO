@@ -1,0 +1,83 @@
+WO-022 — Dominio del módulo Plantillas
+
+Objetivo
+
+Construir exclusivamente el dominio del módulo Plantillas siguiendo exactamente el patrón arquitectónico implementado en Cliente y Catálogo.
+
+Alcance
+
+Crear:
+
+backend/src/domain/template/
+
+Implementar únicamente:
+
+- Template (Aggregate Root)
+- TemplateProps
+- CreateTemplateProps
+- TemplateRepository (interface)
+- index.ts
+
+La entidad Template deberá:
+
+- Extender AggregateRoot.
+- Utilizar UniqueEntityID.
+- Utilizar Result y Guard.
+- Tener constructor privado.
+- Tener método estático create().
+
+Atributos mínimos:
+
+- id
+- name
+- description
+- content
+- version
+- isActive
+- createdAt
+- updatedAt
+
+Reglas mínimas:
+
+- name obligatorio y no vacío.
+- description obligatoria.
+- content obligatorio.
+- version por defecto = 1.
+- isActive por defecto = true.
+- createdAt y updatedAt automáticos.
+
+TemplateRepository deberá ser únicamente una interfaz con:
+
+- findById()
+- findAll()
+- save()
+- delete()
+
+No crear todavía:
+
+- Prisma.
+- DTO.
+- Controller.
+- Module.
+- Casos de uso.
+- Migraciones.
+
+No modificar:
+
+- Cliente.
+- Catálogo.
+- Prisma.
+- Swagger.
+- Docker.
+- PostgreSQL.
+- Configuración existente.
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado de nest build.
+4. Confirmación de que no existe infraestructura del módulo.
+5. Esperar aprobación.

@@ -1,0 +1,204 @@
+WO-053 — Implementación de GenerateDocumentUseCase (estructura base)
+
+Objetivo
+
+Implementar exclusivamente la estructura base de GenerateDocumentUseCase.
+
+Este caso de uso será el orquestador principal del pipeline completo de generación de documentos.
+
+En esta Work Order NO debe implementarse ninguna generación de documentos.
+
+NO debe invocar Claude.
+
+NO debe construir contexto.
+
+NO debe construir prompts.
+
+NO debe validar respuestas.
+
+NO debe formatear contenido.
+
+NO debe renderizar HTML.
+
+NO debe generar PDF.
+
+NO debe persistir cambios.
+
+NO debe modificar el estado del documento.
+
+NO debe registrar GenerationLog.
+
+NO debe modificar ningún agregado de dominio.
+
+Únicamente debe quedar definida la estructura pública del caso de uso y sus dependencias.
+
+--------------------------------------------------
+
+Crear únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/index.ts
+
+agregando únicamente el export correspondiente.
+
+No modificar ningún otro archivo.
+
+--------------------------------------------------
+
+GenerateDocumentUseCase
+
+Debe seguir exactamente el mismo patrón utilizado por los demás Use Cases del proyecto.
+
+Debe recibir por constructor únicamente las dependencias necesarias para el pipeline futuro.
+
+Estas dependencias deberán recibirse como parámetros del constructor, sin utilizar decoradores.
+
+Las dependencias son:
+
+- DocumentRepository
+- ContextBuilderService
+- PromptBuilderService
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+No utilizarlas todavía.
+
+Para evitar warnings usar:
+
+void this.contextBuilderService;
+void this.promptBuilderService;
+void this.aiGatewayService;
+void this.responseValidatorService;
+void this.outputFormatterService;
+void this.htmlRendererService;
+void this.pdfGeneratorService;
+
+--------------------------------------------------
+
+Definir únicamente:
+
+GenerateDocumentRequest
+
+con:
+
+- documentId: string
+
+GenerateDocumentResponse
+
+con:
+
+- document: Document
+
+--------------------------------------------------
+
+El método público
+
+execute(request)
+
+deberá:
+
+1.
+
+Recibir el request.
+
+2.
+
+Neutralizar request mediante:
+
+void request;
+
+3.
+
+Retornar exactamente:
+
+Result.fail(
+'GenerateDocumentUseCase.execute no está implementado todavía.',
+);
+
+No implementar ninguna lógica adicional.
+
+No consultar el repositorio.
+
+No llamar servicios.
+
+No modificar el documento.
+
+--------------------------------------------------
+
+Modificar únicamente
+
+backend/src/application/document/use-cases/index.ts
+
+agregando únicamente:
+
+export * from './generate-document.use-case';
+
+--------------------------------------------------
+
+Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Ejecutar:
+
+npx eslint src/application/document
+
+Ejecutar:
+
+npx prettier --check src/application/document
+
+--------------------------------------------------
+
+Smoke test
+
+Crear un archivo temporal.
+
+Instanciar GenerateDocumentUseCase utilizando mocks mínimos para todas sus dependencias.
+
+Invocar:
+
+execute({
+    documentId: '123'
+})
+
+Verificar que retorna exactamente:
+
+Result.fail(
+'GenerateDocumentUseCase.execute no está implementado todavía.',
+)
+
+Eliminar inmediatamente el archivo temporal.
+
+--------------------------------------------------
+
+Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos creados/modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmar expresamente que:
+
+- no existe generación de documentos;
+- no existe integración con Claude;
+- no existe integración entre componentes;
+- no existe renderizado;
+- no existe PDF;
+- no existe persistencia;
+- únicamente quedó definida la estructura base del orquestador.
+
+Esperar mi aprobación antes de continuar con el siguiente Work Order.

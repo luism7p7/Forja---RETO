@@ -1,0 +1,75 @@
+WO-047 — Implementación del Prompt Builder
+
+Objetivo
+
+Implementar exclusivamente el Prompt Builder del sistema de generación de documentos.
+
+El Prompt Builder será un servicio puro cuya única responsabilidad será construir el prompt estructurado que posteriormente consumirá el AI Gateway.
+
+No implementar llamadas a IA.
+
+No implementar Claude.
+
+No implementar HTML.
+
+No implementar PDF.
+
+No modificar ningún caso de uso existente.
+
+No modificar ContextBuilderService.
+
+No crear endpoints.
+
+No modificar Controllers.
+
+No modificar DTOs.
+
+No modificar AppModule.
+
+Alcance
+
+Crear únicamente:
+
+backend/src/application/ai/prompt-builder.service.ts
+
+y actualizar únicamente:
+
+backend/src/application/ai/index.ts
+
+para exportar el nuevo servicio.
+
+El PromptBuilderService deberá exponer un único método público, por ejemplo:
+
+build(...)
+
+o
+
+buildPrompt(...)
+
+(según el estilo utilizado en ContextBuilderService).
+
+Debe recibir un DocumentGenerationContext (o el tipo equivalente ya definido en ContextBuilderService) y devolver una estructura de prompt mínima (vacía o con placeholders), sin leer archivos de resources/prompts y sin integrar todavía el Prompt Registry.
+
+En esta Work Order el método puede devolver únicamente una estructura tipada mínima. El objetivo es dejar definida la interfaz pública del componente.
+
+Restricciones
+
+- No consultar archivos .md.
+- No consultar PromptRepository.
+- No consultar ContextBuilder.
+- No llamar a IA.
+- No modificar ningún archivo existente excepto application/ai/index.ts.
+- No crear módulos de NestJS.
+- No usar decoradores.
+- Debe ser una clase TypeScript pura.
+
+Entregables
+
+Al finalizar entregar únicamente:
+
+1. Resumen técnico.
+2. Archivos creados/modificados.
+3. Resultado de nest build.
+4. Resultado de eslint/prettier.
+5. Confirmación de que PromptBuilderService todavía no consulta PromptRegistry, no lee archivos Markdown y no llama a IA.
+6. Esperar aprobación antes del siguiente Work Order.

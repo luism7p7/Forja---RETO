@@ -1,0 +1,59 @@
+WO-030 — Implementación de la lógica de negocio de CreateDocumentUseCase
+
+Objetivo
+
+Implementar completamente la lógica de negocio de CreateDocumentUseCase, respetando estrictamente la arquitectura Clean/DDD ya existente.
+
+Alcance
+
+Modificar únicamente:
+
+- backend/src/application/document/use-cases/create-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+Implementación
+
+El caso de uso deberá:
+
+1. Validar que exista el Cliente utilizando DocumentRepository únicamente si la interfaz ya lo soporta. Si no existe esa capacidad todavía, mantener el alcance limitado al agregado Document y no ampliar interfaces.
+
+2. Crear un nuevo agregado Document utilizando exclusivamente Document.create(...).
+
+3. Utilizar los parámetros definidos actualmente por CreateDocumentRequest.
+
+4. Persistir el agregado únicamente mediante DocumentRepository.save(document).
+
+5. Retornar Result<CreateDocumentResponse, string> siguiendo exactamente el contrato existente.
+
+Restricciones
+
+- No modificar el dominio.
+- No modificar DocumentRepository.
+- No modificar Prisma.
+- No modificar DTOs.
+- No modificar Controllers.
+- No modificar Modules.
+- No modificar schema.prisma.
+- No crear nuevas interfaces.
+- No agregar nuevos métodos al agregado.
+- No implementar todavía:
+  - addItem()
+  - generación IA
+  - render HTML
+  - PDF
+  - exportación
+  - cambios de estado
+  - cálculo financiero adicional
+
+Estas funcionalidades pertenecen a Work Orders posteriores.
+
+Validación
+
+Al finalizar ejecutar:
+
+- nest build
+- eslint
+- smoke test creando un documento
+
+Entregar únicamente el resumen técnico habitual y esperar mi aprobación antes de continuar.

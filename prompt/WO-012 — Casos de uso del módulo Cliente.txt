@@ -1,0 +1,58 @@
+WO-012 — Casos de uso del módulo Cliente
+
+Objetivo
+
+Construir la capa de aplicación del módulo Cliente siguiendo Clean Architecture.
+
+Alcance
+
+Crear la estructura:
+
+backend/src/application/client/use-cases/
+
+Implementar únicamente los siguientes casos de uso:
+
+- CreateClientUseCase
+- UpdateClientUseCase
+- DeleteClientUseCase
+- GetClientUseCase
+- ListClientsUseCase
+
+Cada caso de uso debe:
+
+- Depender únicamente de ClientRepository.
+- Utilizar la entidad Client.
+- Utilizar Result como tipo de retorno.
+- No conocer Prisma.
+- No conocer HTTP.
+- No conocer NestJS.
+- No utilizar decorators.
+
+No implementar todavía la lógica completa de negocio ni persistencia; crear únicamente la estructura base con métodos execute() y las dependencias necesarias para compilar.
+
+No crear:
+
+- DTOs
+- Controllers
+- Services
+- Repositorios Prisma
+- Endpoints
+- Módulos NestJS
+
+No modificar:
+
+- Prisma
+- Swagger
+- Docker
+- PostgreSQL
+- Configuración existente
+
+Todo debe compilar correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+2. Archivos creados.
+3. Resultado del build.
+4. Confirmación de que no existe infraestructura ni API.
+5. Esperar aprobación.

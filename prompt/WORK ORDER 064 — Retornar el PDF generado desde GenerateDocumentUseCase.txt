@@ -1,0 +1,194 @@
+# WORK ORDER 064 — Retornar el PDF generado desde GenerateDocumentUseCase
+
+## Objetivo
+
+Implementar exclusivamente la siguiente evolución de GenerateDocumentUseCase.
+
+Hasta la WO-063 el pipeline completo se ejecuta pero el PDF generado se descarta mediante:
+
+void generatedPdf;
+
+En esta WO el PDF dejará de descartarse y pasará a formar parte del resultado del caso de uso.
+
+NO persistir el PDF.
+
+NO guardar archivos.
+
+NO modificar el documento.
+
+NO cambiar estados.
+
+NO crear GenerationLog.
+
+---
+
+## Alcance permitido
+
+Modificar únicamente:
+
+backend/src/application/document/use-cases/generate-document.use-case.ts
+
+No modificar ningún otro archivo.
+
+---
+
+## Implementación
+
+Mantener íntegramente toda la lógica existente.
+
+Después de:
+
+const generatedPdf =
+    this.pdfGeneratorService.generate(
+        renderedHtml.html,
+    );
+
+Eliminar:
+
+void generatedPdf;
+
+Modificar únicamente el tipo de respuesta.
+
+Cambiar:
+
+GenerateDocumentResponse
+
+de:
+
+{
+    document: Document;
+}
+
+a:
+
+{
+    document: Document;
+    pdf: Uint8Array;
+}
+
+Retornar exactamente:
+
+return Result.ok({
+    document,
+    pdf: generatedPdf.pdf,
+});
+
+No modificar ningún otro punto del método.
+
+---
+
+## No modificar
+
+- Constructor
+- GenerateDocumentRequest
+- ContextBuilderService
+- PromptBuilderService
+- AIGatewayService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+
+No modificar ningún otro archivo.
+
+---
+
+## Al finalizar
+
+Ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/application/document
+
+Luego:
+
+npx prettier --check src/application/document
+
+---
+
+## Smoke Test
+
+Crear un archivo temporal.
+
+Utilizar:
+
+- DocumentRepository en memoria.
+- Los siete servicios reales del pipeline instrumentados con espías.
+
+Verificar exactamente:
+
+### Escenario 1
+
+Documento inexistente
+
+↓
+
+Result.fail(
+'Documento no encontrado.'
+)
+
+↓
+
+Ningún servicio es invocado.
+
+---
+
+### Escenario 2
+
+Documento existente
+
+↓
+
+Los siete servicios son invocados exactamente una vez.
+
+↓
+
+execute()
+
+retorna
+
+Result.ok({
+
+    document,
+
+    pdf,
+
+})
+
+Verificar además:
+
+- pdf es instancia de Uint8Array.
+- pdf corresponde exactamente a generatedPdf.pdf.
+- document es la misma instancia recuperada del repositorio.
+
+Eliminar inmediatamente el archivo temporal.
+
+---
+
+## Entregar únicamente
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa de que:
+
+- únicamente se modificó GenerateDocumentUseCase;
+- el PDF ahora forma parte del resultado;
+- no existe persistencia;
+- no existe almacenamiento del PDF;
+- no existe cambio de estado;
+- no existe GenerationLog.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

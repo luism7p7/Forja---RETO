@@ -1,0 +1,61 @@
+WO-040 — Análisis de arquitectura para validación referencial entre agregados
+
+Objetivo
+
+Realizar únicamente un análisis técnico de arquitectura para definir cómo debe implementarse la validación referencial entre Document, Client, Catalog y Template respetando la Clean Architecture existente.
+
+NO escribir código.
+
+NO modificar ningún archivo.
+
+NO ejecutar build.
+
+NO ejecutar migraciones.
+
+Alcance
+
+Analizar exclusivamente:
+
+- cómo debería validar CreateDocumentUseCase que el Client exista.
+- cómo debería validar que el Template exista.
+- cómo deberían validarse los CatalogItem al agregarlos a un Document.
+- cómo mantener la independencia entre agregados.
+- cómo evitar romper la arquitectura actual (un repositorio por caso de uso).
+
+Responder
+
+1. ¿Dónde debería vivir esta validación?
+
+2. ¿Debe CreateDocumentUseCase recibir más de un repositorio?
+
+3. ¿Conviene crear un servicio de dominio?
+
+4. ¿Conviene crear un Application Service?
+
+5. ¿Cómo mantener desacoplados Client, Catalog, Template y Document?
+
+6. ¿Qué alternativas existen?
+
+7. Ventajas y desventajas de cada una.
+
+8. Recomendación final argumentada.
+
+Restricciones
+
+No proponer soluciones que violen Clean Architecture.
+
+No proponer acceso directo a Prisma desde Application.
+
+No proponer que Document conozca Client o Template.
+
+No crear clases nuevas.
+
+No modificar interfaces.
+
+No escribir código.
+
+Entregable
+
+Un informe técnico detallado.
+
+Esperar aprobación antes de cualquier implementación.

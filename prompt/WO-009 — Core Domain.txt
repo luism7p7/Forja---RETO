@@ -1,0 +1,70 @@
+WO-009 — Core Domain (Fundaciones del Dominio)
+
+Objetivo
+
+Construir la infraestructura base del dominio siguiendo Clean Architecture y DDD.
+
+Alcance
+
+Crear únicamente la carpeta:
+
+backend/src/domain/common/
+
+Implementar las siguientes clases base:
+
+- Entity
+- AggregateRoot
+- ValueObject
+- UniqueEntityID
+- Result
+- Guard
+- DomainError
+
+Estas clases deben ser genéricas y reutilizables.
+
+No deben contener ninguna lógica específica de Forja AI Studio.
+
+No crear todavía:
+
+- Cliente
+- Documento
+- Catálogo
+- Plantillas
+- IA
+- PDF
+
+No crear repositorios.
+
+No crear casos de uso.
+
+No crear DTO.
+
+No crear controladores.
+
+No crear servicios.
+
+No modificar Prisma.
+
+No modificar Swagger.
+
+No modificar Docker.
+
+No modificar PostgreSQL.
+
+Todas las clases deben ser completamente tipadas utilizando TypeScript estricto.
+
+Agregar comentarios breves donde sea necesario para explicar la responsabilidad de cada clase.
+
+Verificar que el proyecto compile correctamente.
+
+Al finalizar entregar:
+
+1. Resumen técnico.
+
+2. Archivos creados.
+
+3. Resultado del build.
+
+4. Confirmación de que no existe lógica de negocio.
+
+5. Esperar aprobación.
