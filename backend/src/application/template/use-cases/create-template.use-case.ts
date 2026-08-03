@@ -16,7 +16,6 @@ export interface CreateTemplateResponse {
 
 /**
  * Caso de uso encargado de crear una nueva Plantilla.
- * La lógica de negocio y persistencia se implementarán en un WO posterior.
  */
 export class CreateTemplateUseCase {
   constructor(private readonly templateRepository: TemplateRepository) {}
@@ -24,11 +23,22 @@ export class CreateTemplateUseCase {
   public async execute(
     request: CreateTemplateRequest,
   ): Promise<Result<CreateTemplateResponse, string>> {
-    void request;
-    return Promise.resolve(
-      Result.fail<CreateTemplateResponse, string>(
-        'CreateTemplateUseCase.execute no está implementado todavía.',
-      ),
-    );
+    const templateResult = Template.create({
+      name: request.name,
+      description: request.description,
+      content: request.content,
+      version: request.version,
+      isActive: request.isActive,
+    });
+    if (templateResult.isFailure) {
+      return Result.fail<CreateTemplateResponse, string>(
+        templateResult.getError(),
+      );
+    }
+
+    const template = templateResult.getValue();
+    await this.templateRepository.save(template);
+
+    return Result.ok<CreateTemplateResponse, string>({ template });
   }
 }

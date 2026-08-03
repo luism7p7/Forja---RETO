@@ -8,16 +8,13 @@ export interface ListCatalogResponse {
 
 /**
  * Caso de uso encargado de listar todos los ítems del Catálogo.
- * La lógica de negocio y persistencia se implementarán en un WO posterior.
  */
 export class ListCatalogUseCase {
   constructor(private readonly catalogRepository: CatalogRepository) {}
 
   public async execute(): Promise<Result<ListCatalogResponse, string>> {
-    return Promise.resolve(
-      Result.fail<ListCatalogResponse, string>(
-        'ListCatalogUseCase.execute no está implementado todavía.',
-      ),
-    );
+    const catalogs = await this.catalogRepository.findAll();
+
+    return Result.ok<ListCatalogResponse, string>({ catalogs });
   }
 }

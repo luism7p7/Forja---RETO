@@ -19,10 +19,7 @@ import {
   UpdateDocumentUseCase,
 } from '../../application/document/use-cases';
 import { AddDocumentItemUseCase } from '../../application/document/use-cases/add-document-item.use-case';
-import {
-  GenerateDocumentResponse,
-  GenerateDocumentUseCase,
-} from '../../application/document/use-cases/generate-document.use-case';
+import { GenerateDocumentUseCase } from '../../application/document/use-cases/generate-document.use-case';
 import { RemoveDocumentItemUseCase } from '../../application/document/use-cases/remove-document-item.use-case';
 import { UpdateDocumentItemQuantityUseCase } from '../../application/document/use-cases/update-document-item-quantity.use-case';
 import { Document } from '../../domain/document/document.entity';
@@ -32,6 +29,7 @@ import {
   DocumentItemResponseDto,
   DocumentResponseDto,
 } from './dto/document-response.dto';
+import { GenerateDocumentResponseDto } from './dto/generate-document-response.dto';
 import { UpdateDocumentDto } from './dto/update-document.dto';
 import { UpdateDocumentItemQuantityDto } from './dto/update-document-item-quantity.dto';
 
@@ -221,16 +219,26 @@ export class DocumentController {
 
   @Post(':id/generate')
   @ApiOperation({ summary: 'Generar un documento mediante IA' })
+  @ApiResponse({
+    status: 201,
+    description: 'Documento generado exitosamente.',
+    type: GenerateDocumentResponseDto,
+  })
+  @ApiResponse({ status: 400, description: 'No se pudo generar el documento.' })
   public async generate(
     @Param('id') id: string,
-  ): Promise<GenerateDocumentResponse> {
+  ): Promise<GenerateDocumentResponseDto> {
     const result = await this.generateDocumentUseCase.execute({
       documentId: id,
     });
     if (result.isFailure) {
       throw new BadRequestException(result.getError());
     }
-    return result.getValue();
+    const { document, pdf } = result.getValue();
+    const dto = new GenerateDocumentResponseDto();
+    dto.document = this.toResponseDto(document);
+    dto.pdfBase64 = Buffer.from(pdf).toString('base64');
+    return dto;
   }
 
   private toResponseDto(document: Document): DocumentResponseDto {

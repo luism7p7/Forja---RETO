@@ -1,0 +1,81 @@
+========================================
+MANUAL DE USO - FORJA AI STUDIO
+========================================
+
+1. REQUISITOS PREVIOS
+----------------------------------------
+- Node.js (18+) y npm
+- Docker Desktop corriendo (para Postgres) - o un Postgres local si preferis
+
+2. BASE DE DATOS (Postgres via Docker)
+----------------------------------------
+Desde la raiz del proyecto (TRANSCRIPCION/):
+
+    docker compose up -d
+
+Esto levanta Postgres en el puerto 5432 con las credenciales que ya
+vienen en backend/.env.
+
+3. BACKEND (NestJS)
+----------------------------------------
+    cd backend
+    npm install
+    (si no existe backend/.env, copiar backend/.env.example y ajustar lo necesario)
+    npx prisma migrate deploy    -> aplica las migraciones a la base de datos
+    npm run start:dev            -> arranca en modo watch (recompila solo)
+
+Queda escuchando en: http://localhost:3000
+Prefijo global de la API: /api/v1
+
+    - API:      http://localhost:3000/api/v1/...
+    - Swagger:  http://localhost:3000/api/docs
+
+4. FRONTEND (React + Vite)
+----------------------------------------
+    cd frontend
+    npm install
+    (copiar frontend/.env.example a frontend/.env; ya trae
+     VITE_API_URL=http://localhost:3000/api/v1)
+    npm run dev
+
+Queda en: http://localhost:5173
+
+5. USUARIO Y CONTRASEÑA DE INICIO DE SESION
+----------------------------------------
+No hay tabla de usuarios: es un unico usuario administrador definido
+por variables de entorno en backend/.env.
+
+    Usuario:     admin
+    Contraseña:  changeme
+
+Para cambiarla en el futuro:
+    node -e "console.log(require('bcrypt').hashSync('tu-password-nueva', 10))"
+
+Pegar el resultado en ADMIN_PASSWORD_HASH dentro de backend/.env
+y reiniciar el backend.
+
+6. COMANDOS UTILES - BACKEND (cd backend)
+----------------------------------------
+    npm run start:dev     Arranca en modo desarrollo (watch)
+    npm run build          Compila a dist/
+    npm run start:prod     Corre el build ya compilado
+    npm run lint            Lint + autofix
+    npm test                Corre toda la suite de tests
+    npm run test:cov       Tests con cobertura
+
+7. COMANDOS UTILES - FRONTEND (cd frontend)
+----------------------------------------
+    npm run dev        Servidor de desarrollo (Vite)
+    npm run build       Build de produccion
+    npm run lint         Lint (oxlint)
+    npm run preview     Sirve el build de produccion localmente
+
+8. NOTAS
+----------------------------------------
+- Variables clave en backend/.env: ADMIN_USERNAME, ADMIN_PASSWORD_HASH,
+  JWT_SECRET y OPENROUTER_API_KEY. Revisar antes de mover esto a un
+  entorno real (los valores actuales son placeholders de desarrollo).
+- Si se cambia el puerto del backend, actualizar VITE_API_URL en
+  frontend/.env para que coincidan.
+
+========================================

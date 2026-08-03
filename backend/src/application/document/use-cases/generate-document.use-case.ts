@@ -49,13 +49,13 @@ export class GenerateDocumentUseCase {
       );
     }
 
-    const context = this.contextBuilderService.build({
+    const context = await this.contextBuilderService.build({
       documentId: document.id.toString(),
     });
 
     const prompt = this.promptBuilderService.build(context);
 
-    const generatedContent = this.aiGatewayService.generate(prompt);
+    const generatedContent = await this.aiGatewayService.generate(prompt);
 
     const validation = this.responseValidatorService.validate(
       generatedContent.content,
@@ -68,9 +68,12 @@ export class GenerateDocumentUseCase {
 
     const renderedHtml = this.htmlRendererService.render(
       formattedOutput.content,
+      context,
     );
 
-    const generatedPdf = this.pdfGeneratorService.generate(renderedHtml.html);
+    const generatedPdf = await this.pdfGeneratorService.generate(
+      renderedHtml.html,
+    );
 
     document.setPdf(generatedPdf.pdf);
     await this.documentRepository.save(document);

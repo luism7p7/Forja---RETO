@@ -8,16 +8,13 @@ export interface ListClientsResponse {
 
 /**
  * Caso de uso encargado de listar todos los Clientes.
- * La lógica de negocio y persistencia se implementarán en un WO posterior.
  */
 export class ListClientsUseCase {
   constructor(private readonly clientRepository: ClientRepository) {}
 
   public async execute(): Promise<Result<ListClientsResponse, string>> {
-    return Promise.resolve(
-      Result.fail<ListClientsResponse, string>(
-        'ListClientsUseCase.execute no está implementado todavía.',
-      ),
-    );
+    const clients = await this.clientRepository.findAll();
+
+    return Result.ok<ListClientsResponse, string>({ clients });
   }
 }

@@ -32,8 +32,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     const response = ctx.getResponse<Response>();
     const request = ctx.getRequest<Request>();
 
-    const { status, code, message, details } =
-      this.resolveException(exception);
+    const { status, code, message, details } = this.resolveException(exception);
 
     const body: ErrorResponseBody = {
       success: false,

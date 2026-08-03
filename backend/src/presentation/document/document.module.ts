@@ -111,10 +111,18 @@ export const DOCUMENT_REPOSITORY = Symbol('DocumentRepository');
     },
     {
       provide: GenerateDocumentUseCase,
-      useFactory: (repository: DocumentRepository) =>
+      useFactory: (
+        repository: DocumentRepository,
+        clientRepository: ClientRepository,
+        templateRepository: TemplateRepository,
+      ) =>
         new GenerateDocumentUseCase(
           repository,
-          new ContextBuilderService(),
+          new ContextBuilderService(
+            repository,
+            clientRepository,
+            templateRepository,
+          ),
           new PromptBuilderService(),
           new AIGatewayService(),
           new ResponseValidatorService(),
@@ -122,7 +130,7 @@ export const DOCUMENT_REPOSITORY = Symbol('DocumentRepository');
           new HtmlRendererService(),
           new PdfGeneratorService(),
         ),
-      inject: [DOCUMENT_REPOSITORY],
+      inject: [DOCUMENT_REPOSITORY, CLIENT_REPOSITORY, TEMPLATE_REPOSITORY],
     },
   ],
 })

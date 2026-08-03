@@ -1,0 +1,149 @@
+WO-070 — Integración real de OpenRouter en AIGatewayService
+
+Objetivo
+
+Reemplazar exclusivamente la implementación stub de AIGatewayService por una integración HTTP real utilizando la API de OpenRouter.
+
+IMPORTANTE
+
+No modificar:
+
+- ContextBuilderService
+- PromptBuilderService
+- ResponseValidatorService
+- OutputFormatterService
+- HtmlRendererService
+- PdfGeneratorService
+- GenerateDocumentUseCase
+- Controllers
+- DTOs
+- Domain
+- Prisma
+- Repositories
+- Prompt Registry
+
+Toda la implementación debe permanecer encapsulada únicamente dentro de:
+
+backend/src/infrastructure/ai/
+
+Requisitos
+
+Eliminar el concepto de Claude Proxy.
+
+El servicio debe utilizar OpenRouter como proveedor de IA.
+
+Agregar únicamente las variables de entorno necesarias para OpenRouter utilizando el mismo mecanismo de configuración existente del proyecto.
+
+Variables esperadas:
+
+OPENROUTER_API_KEY
+
+OPENROUTER_BASE_URL
+
+OPENROUTER_MODEL
+
+No hardcodear ninguno de estos valores.
+
+La URL base por defecto deberá ser configurable mediante variables de entorno.
+
+El método público:
+
+generate(prompt: BuiltPrompt)
+
+debe realizar una llamada HTTP real hacia OpenRouter.
+
+Construir el request utilizando:
+
+system
+
+user
+
+enviando ambos al modelo configurado.
+
+Mapear la respuesta al tipo existente:
+
+GeneratedContent
+
+sin modificar su interfaz pública.
+
+Implementar manejo de errores para:
+
+- timeout
+
+- error de red
+
+- HTTP diferente de 2xx
+
+- respuesta inválida
+
+- respuesta sin contenido
+
+En todos los casos lanzar excepciones consistentes con el estilo del proyecto.
+
+No modificar ningún otro componente.
+
+No modificar GenerateDocumentUseCase.
+
+No modificar PromptBuilder.
+
+No modificar ContextBuilder.
+
+No modificar OutputFormatter.
+
+No modificar HTML Renderer.
+
+No modificar PDF Generator.
+
+No modificar Controllers.
+
+No modificar módulos no relacionados.
+
+Al finalizar ejecutar:
+
+npm run build
+
+Luego:
+
+npx eslint src/infrastructure/ai
+
+Luego:
+
+npx prettier --check src/infrastructure/ai
+
+Todo debe quedar limpio.
+
+Smoke Test
+
+Crear un archivo temporal.
+
+Verificar:
+
+- conexión real con OpenRouter
+
+- envío correcto del prompt
+
+- recepción correcta del contenido
+
+- manejo correcto de errores HTTP
+
+- manejo correcto de timeout
+
+Eliminar inmediatamente el archivo temporal.
+
+Entregar únicamente:
+
+1. Resumen técnico.
+
+2. Archivos modificados.
+
+3. Resultado de nest build.
+
+4. Resultado de eslint/prettier.
+
+5. Resultado del smoke test.
+
+6. Confirmación expresa indicando que AIGatewayService quedó integrado con OpenRouter sin modificar el resto del pipeline.
+
+Finalizar con:
+
+"Quedo a la espera de tu aprobación antes de continuar con el siguiente Work Order."

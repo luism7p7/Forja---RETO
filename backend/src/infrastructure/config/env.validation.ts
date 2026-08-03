@@ -3,10 +3,13 @@ export interface EnvironmentVariables {
   NODE_ENV: string;
   PORT: string;
   DATABASE_URL: string;
-  CLAUDE_PROXY_URL: string;
-  CLAUDE_API_KEY: string;
+  OPENROUTER_API_KEY: string;
+  OPENROUTER_BASE_URL: string;
+  OPENROUTER_MODEL: string;
   JWT_SECRET: string;
   JWT_EXPIRES_IN: string;
+  ADMIN_USERNAME: string;
+  ADMIN_PASSWORD_HASH: string;
   LOG_LEVEL: string;
 }
 
@@ -15,10 +18,13 @@ const REQUIRED_ENV_VARS: (keyof EnvironmentVariables)[] = [
   'NODE_ENV',
   'PORT',
   'DATABASE_URL',
-  'CLAUDE_PROXY_URL',
-  'CLAUDE_API_KEY',
+  'OPENROUTER_API_KEY',
+  'OPENROUTER_BASE_URL',
+  'OPENROUTER_MODEL',
   'JWT_SECRET',
   'JWT_EXPIRES_IN',
+  'ADMIN_USERNAME',
+  'ADMIN_PASSWORD_HASH',
   'LOG_LEVEL',
 ];
 

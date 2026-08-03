@@ -1,6 +1,7 @@
 import { Template } from '../../../domain/template/template.entity';
 import { TemplateRepository } from '../../../domain/template/template.repository';
 import { Result } from '../../../domain/common/result';
+import { UniqueEntityID } from '../../../domain/common/unique-entity-id';
 
 export interface GetTemplateRequest {
   id: string;
@@ -12,7 +13,6 @@ export interface GetTemplateResponse {
 
 /**
  * Caso de uso encargado de obtener una Plantilla por su identificador.
- * La lógica de negocio y persistencia se implementarán en un WO posterior.
  */
 export class GetTemplateUseCase {
   constructor(private readonly templateRepository: TemplateRepository) {}
@@ -20,11 +20,16 @@ export class GetTemplateUseCase {
   public async execute(
     request: GetTemplateRequest,
   ): Promise<Result<GetTemplateResponse, string>> {
-    void request;
-    return Promise.resolve(
-      Result.fail<GetTemplateResponse, string>(
-        'GetTemplateUseCase.execute no está implementado todavía.',
-      ),
+    const template = await this.templateRepository.findById(
+      new UniqueEntityID(request.id),
     );
+
+    if (!template) {
+      return Result.fail<GetTemplateResponse, string>(
+        'Plantilla no encontrada.',
+      );
+    }
+
+    return Result.ok<GetTemplateResponse, string>({ template });
   }
 }

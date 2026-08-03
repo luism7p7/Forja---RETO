@@ -1,5 +1,6 @@
 import { ClientRepository } from '../../../domain/client/client.repository';
 import { Result } from '../../../domain/common/result';
+import { UniqueEntityID } from '../../../domain/common/unique-entity-id';
 
 export interface DeleteClientRequest {
   id: string;
@@ -7,7 +8,6 @@ export interface DeleteClientRequest {
 
 /**
  * Caso de uso encargado de eliminar un Cliente existente.
- * La lógica de negocio y persistencia se implementarán en un WO posterior.
  */
 export class DeleteClientUseCase {
   constructor(private readonly clientRepository: ClientRepository) {}
@@ -15,11 +15,15 @@ export class DeleteClientUseCase {
   public async execute(
     request: DeleteClientRequest,
   ): Promise<Result<void, string>> {
-    void request;
-    return Promise.resolve(
-      Result.fail<void, string>(
-        'DeleteClientUseCase.execute no está implementado todavía.',
-      ),
-    );
+    const id = new UniqueEntityID(request.id);
+    const existing = await this.clientRepository.findById(id);
+
+    if (!existing) {
+      return Result.fail<void, string>('Cliente no encontrado.');
+    }
+
+    await this.clientRepository.delete(id);
+
+    return Result.ok<void, string>();
   }
 }

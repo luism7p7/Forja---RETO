@@ -11,9 +11,10 @@ export const databaseConfig = registerAs('database', () => ({
   url: process.env.DATABASE_URL,
 }));
 
-export const claudeConfig = registerAs('claude', () => ({
-  proxyUrl: process.env.CLAUDE_PROXY_URL,
-  apiKey: process.env.CLAUDE_API_KEY,
+export const openRouterConfig = registerAs('openRouter', () => ({
+  apiKey: process.env.OPENROUTER_API_KEY,
+  baseUrl: process.env.OPENROUTER_BASE_URL,
+  model: process.env.OPENROUTER_MODEL,
 }));
 
 export const jwtConfig = registerAs('jwt', () => ({
@@ -21,4 +22,15 @@ export const jwtConfig = registerAs('jwt', () => ({
   expiresIn: process.env.JWT_EXPIRES_IN,
 }));
 
-export default [appConfig, databaseConfig, claudeConfig, jwtConfig];
+export const authConfig = registerAs('auth', () => ({
+  adminUsername: process.env.ADMIN_USERNAME,
+  adminPasswordHash: process.env.ADMIN_PASSWORD_HASH,
+}));
+
+export default [
+  appConfig,
+  databaseConfig,
+  openRouterConfig,
+  jwtConfig,
+  authConfig,
+];
